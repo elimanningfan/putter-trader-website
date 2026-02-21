@@ -1,0 +1,66 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PutterLayout from '../../layouts/PutterLayout.astro';
+import { putterMeta } from '../../data/meta';
+import internalLinks from '../../data/internal-links.json';
+
+export async function getStaticPaths() {
+  const putters = await getCollection('putters');
+  return putters.map((entry: CollectionEntry<'putters'>) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'putters'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const slug = entry.id.replace(/\.md$/, '');
+
+// Build breadcrumbs
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Putters', href: '/putters/' },
+  { label: entry.data.title },
+];
+
+// Internal linking data
+const linkData = (internalLinks as Record<string, any>)[slug];
+const relatedPutters = linkData?.relatedPutters ?? [];
+const collectionLinks = linkData?.collectionLinks ?? undefined;
+
+// Use per-slug SEO title/description from meta.ts, fall back to generated defaults
+const meta = putterMeta[slug];
+const title = meta?.title ?? entry.data.title;
+const description = meta?.description
+  ?? entry.data.description
+  ?? `${entry.data.title} — current market value, technical specifications, authentication guide, and buying advice. ${entry.data.type.charAt(0).toUpperCase() + entry.data.type.slice(1)} putter from the ${entry.data.family} family, ${entry.data.year}.`;
+---
+
+<PutterLayout
+  title={title}
+  modelName={entry.data.title}
+  description={description}
+  slug={slug}
+  frontmatter={{
+    year: entry.data.year,
+    family: entry.data.family,
+    type: entry.data.type,
+    priceRange: entry.data.priceRange,
+    dataConfidence: entry.data.dataConfidence,
+    lastUpdated: entry.data.lastUpdated,
+    era: entry.data.era,
+    productionStatus: entry.data.productionStatus,
+    originalRetailPrice: entry.data.originalRetailPrice,
+    material: entry.data.material,
+  }}
+  breadcrumbs={breadcrumbs}
+  relatedPutters={relatedPutters}
+  collectionLinks={collectionLinks}
+>
+  <Content />
+</PutterLayout>

@@ -1,0 +1,214 @@
+---
+import Navigation from '../../../components/Navigation.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Footer from '../../../components/Footer.astro';
+import BaseHead from '../../../components/BaseHead.astro';
+import collectionsData from '../../../data/collections.json';
+import '../../../styles/global.css';
+
+const types = collectionsData.types;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Collections', href: '/collections/' },
+  { label: 'By Type' },
+];
+
+const typeConfig: Record<string, { accent: string; bg: string }> = {
+  blade:       { accent: '#1A1A2E', bg: 'rgba(26,26,46,0.04)' },
+  'mid-mallet':{ accent: '#2D5016', bg: 'rgba(45,80,22,0.04)' },
+  mallet:      { accent: '#4B5563', bg: 'rgba(107,114,128,0.04)' },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="Scotty Cameron Putters by Type: Blade, Mid-Mallet, Mallet | Putter Trader"
+      description="Browse Scotty Cameron putters by type — Blade, Mid-Mallet, and Mallet. Find the right head profile for your stroke."
+      canonicalUrl="https://puttertrader.com/collections/type/"
+      schemas={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: 'Scotty Cameron Putters by Type: Blade, Mid-Mallet, Mallet',
+          description: 'Browse Scotty Cameron putters by type — Blade, Mid-Mallet, and Mallet. Find the right head profile for your stroke.',
+          url: 'https://puttertrader.com/collections/type/',
+          publisher: { '@type': 'Organization', name: 'Putter Trader', url: 'https://puttertrader.com/' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://puttertrader.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Collections', item: 'https://puttertrader.com/collections/' },
+            { '@type': 'ListItem', position: 3, name: 'By Type', item: 'https://puttertrader.com/collections/type/' },
+          ],
+        },
+      ]}
+    />
+  </head>
+  <body class="index-body">
+    <Navigation currentPath="/collections/type/" />
+    <div class="breadcrumb-bar">
+      <div class="container"><Breadcrumbs items={breadcrumbs} /></div>
+    </div>
+
+    <header class="index-header">
+      <div class="container">
+        <div class="header-eyebrow"><span class="eyebrow-badge">Collections</span></div>
+        <h1>Browse by Type</h1>
+        <p>Three distinct head profiles — each suited to a different putting stroke.</p>
+      </div>
+    </header>
+
+    <main class="index-main" id="main-content">
+      <div class="container">
+        <div class="type-grid">
+          {types.map(ptype => {
+            const cfg = typeConfig[ptype.slug] ?? typeConfig.blade;
+            return (
+              <a href={`/collections/type/${ptype.slug}/`} class="type-card" style={`--accent:${cfg.accent};--bg:${cfg.bg}`}>
+                <div class="type-accent-bar"></div>
+                <div class="type-content">
+                  <h2 class="type-name">{ptype.name}</h2>
+                  <p class="type-desc">{ptype.description}</p>
+                  <div class="type-footer">
+                    <span class="type-count">{ptype.count} models</span>
+                    <span class="type-cta">
+                      View all →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .index-body { background: #F9FAFB; min-height: 100vh; display: flex; flex-direction: column; }
+  .breadcrumb-bar { background: #fff; border-bottom: 1px solid #F3F4F6; }
+  .index-header {
+    background: #1A1A2E;
+    color: #fff;
+    padding-block: 3rem;
+    position: relative;
+  }
+  .index-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .index-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2D5016, #1A1A2E 80%);
+  }
+  .eyebrow-badge {
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.625rem;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+  .index-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+    position: relative;
+  }
+  .index-header p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    margin: 0;
+    position: relative;
+  }
+  .index-main { flex: 1; padding-block: 2.5rem 4rem; }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) { .type-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .type-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s, transform 0.15s;
+    min-height: 44px;
+  }
+  .type-card:hover {
+    box-shadow: 0 6px 24px rgba(26,26,46,0.1);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+  .type-accent-bar {
+    height: 4px;
+    background: var(--accent, #1A1A2E);
+  }
+  .type-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: var(--bg, rgba(26,26,46,0.04));
+  }
+  .type-name {
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--accent, #1A1A2E);
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.025em;
+  }
+  .type-desc {
+    font-size: 0.9375rem;
+    color: #4B5563;
+    line-height: 1.65;
+    margin: 0;
+    flex: 1;
+  }
+  .type-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .type-count {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #6B7280;
+  }
+  .type-cta {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent, #1A1A2E);
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  .type-card:hover .type-cta { transform: translateX(3px); }
+</style>

@@ -1,0 +1,374 @@
+{
+  "generated": "2026-02-20",
+  "charts": [
+    {
+      "slug": "1995-napa",
+      "type": "condition-value",
+      "path": "/graphics/1995-napa/condition-value.png",
+      "alt": "1995 Scotty Cameron Napa price by condition: Excellent $630-$828, Good $450-$630, Project $300-$450",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2000-pro-platinum-laguna-2",
+      "type": "condition-value",
+      "path": "/graphics/2000-pro-platinum-laguna-2/condition-value.png",
+      "alt": "2000 Pro Platinum Laguna 2 price by condition: Excellent $230-$280, Good $160-$230, Project $100-$160",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2001-pro-platinum-laguna-mid-slant",
+      "type": "condition-value",
+      "path": "/graphics/2001-pro-platinum-laguna-mid-slant/condition-value.png",
+      "alt": "2001 Pro Platinum Laguna Mid Slant price by condition: Excellent $280-$400, Good $170-$280, Project $100-$170",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-newport-mid-slant",
+      "type": "condition-value",
+      "path": "/graphics/2002-newport-mid-slant/condition-value.png",
+      "alt": "2002 Newport Mid Slant price by condition: Excellent $299-$400, Good $240-$340, Project $100-$180",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-pro-platinum-laguna-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2002-pro-platinum-laguna-2-5/condition-value.png",
+      "alt": "2002 Pro Platinum Laguna 2.5 price by condition: Excellent $240-$300, Good $160-$240, Project $100-$160",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-studio-design-2",
+      "type": "condition-value",
+      "path": "/graphics/2002-studio-design-2/condition-value.png",
+      "alt": "2002 Studio Design 2 price by condition: Excellent $325-$500, Good $235-$325, Project $100-$200",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-studio-stainless-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2002-studio-stainless-newport-2/condition-value.png",
+      "alt": "2002 Studio Stainless Newport 2 price by condition: Excellent $300-$360, Good $200-$300, Project $100-$180",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2004-futura",
+      "type": "condition-value",
+      "path": "/graphics/2004-futura/condition-value.png",
+      "alt": "2004 Futura price by condition: Excellent $180-$280, Good $100-$180",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2005-studio-style-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2005-studio-style-newport-2/condition-value.png",
+      "alt": "2005 Studio Style Newport 2 price by condition: Excellent $340-$375, Good $197-$340, Project $100-$180",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2007-futura-5w",
+      "type": "condition-value",
+      "path": "/graphics/2007-futura-5w/condition-value.png",
+      "alt": "2007 Futura 5W price by condition: Excellent $220-$280, Good $175-$220, Project $100-$160",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2008-detour-newport-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2008-detour-newport-2-5/condition-value.png",
+      "alt": "2008 Detour Newport 2.5 price by condition: Excellent $280-$350, Good $195-$265, Project $100-$175",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2009-circa-62-charcoal-mist-3",
+      "type": "condition-value",
+      "path": "/graphics/2009-circa-62-charcoal-mist-3/condition-value.png",
+      "alt": "2009 Circa 62 No.3 Charcoal Mist price by condition: Excellent $300-$410, Good $225-$280, Project $175-$225",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2012-california-sonoma",
+      "type": "condition-value",
+      "path": "/graphics/2012-california-sonoma/condition-value.png",
+      "alt": "2012 California Sonoma price by condition: Excellent $250-$315, Good $185-$250, Project $160-$185",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2013-california-del-mar",
+      "type": "condition-value",
+      "path": "/graphics/2013-california-del-mar/condition-value.png",
+      "alt": "2013 California Del Mar price by condition: Excellent $220-$310, Good $170-$220, Project $100-$170",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2013-select-golo",
+      "type": "condition-value",
+      "path": "/graphics/2013-select-golo/condition-value.png",
+      "alt": "2013 Select GoLo price by condition: Excellent $230-$280, Good $200-$230",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2014-select-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2014-select-newport-2/condition-value.png",
+      "alt": "2014 Select Newport 2 price by condition: Excellent $250-$316, Good $189-$270, Project $200-$256",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2015-futura-x",
+      "type": "condition-value",
+      "path": "/graphics/2015-futura-x/condition-value.png",
+      "alt": "2015 Futura X price by condition: Excellent $200-$260, Good $150-$250, Project $107-$166",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2015-golo-5",
+      "type": "condition-value",
+      "path": "/graphics/2015-golo-5/condition-value.png",
+      "alt": "2015 GoLo 5 price by condition: Excellent $225-$275, Good $175-$250, Project $120-$175",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2018-select-fastback",
+      "type": "condition-value",
+      "path": "/graphics/2018-select-fastback/condition-value.png",
+      "alt": "2018 Select Fastback price by condition: Excellent $265-$350, Good $200-$270, Project $160-$210",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2018-select-squareback",
+      "type": "condition-value",
+      "path": "/graphics/2018-select-squareback/condition-value.png",
+      "alt": "2018 Select Squareback price by condition: Excellent $260-$300, Good $240-$260, Project $175-$230",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-phantom-x-8-5",
+      "type": "condition-value",
+      "path": "/graphics/2019-phantom-x-8-5/condition-value.png",
+      "alt": "2019 Phantom X 8.5 price by condition: Excellent $225-$290, Good $165-$225, Project $122-$160",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-select-fastback-2",
+      "type": "condition-value",
+      "path": "/graphics/2019-select-fastback-2/condition-value.png",
+      "alt": "2019 Select Fastback 2 price by condition: Excellent $285-$400, Good $225-$325, Project $170-$210",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-select-squareback-1-5",
+      "type": "condition-value",
+      "path": "/graphics/2019-select-squareback-1-5/condition-value.png",
+      "alt": "2019 Select Squareback 1.5 price by condition: Excellent $260-$275, Good $225-$275, Project $225-$250",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport-2-5/condition-value.png",
+      "alt": "2020 Special Select Newport 2.5 price by condition: Excellent $270-$310, Good $210-$270, Project $195-$228",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport-2/condition-value.png",
+      "alt": "2020 Special Select Newport 2 price by condition: Excellent $275-$310, Good $225-$310, Project $180-$225",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport/condition-value.png",
+      "alt": "2020 Special Select Newport price by condition: Excellent $250-$310, Good $190-$260, Project $187-$216",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2021-champions-choice-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2021-champions-choice-newport-2/condition-value.png",
+      "alt": "2021 Champions Choice Newport 2 price by condition: Excellent $600-$700, Good $500-$600",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2021-phantom-x-5-5",
+      "type": "condition-value",
+      "path": "/graphics/2021-phantom-x-5-5/condition-value.png",
+      "alt": "2021 Phantom X 5.5 price by condition: Excellent $289-$330, Good $200-$300, Project $175-$215",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2021-phantom-x-5",
+      "type": "condition-value",
+      "path": "/graphics/2021-phantom-x-5/condition-value.png",
+      "alt": "2021 Phantom X 5 price by condition: Excellent $269-$300, Good $240-$290, Project $207-$235",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-11-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-11-5/condition-value.png",
+      "alt": "2022 Phantom X 11.5 price by condition: Excellent $220-$280, Good $195-$220",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2022-phantom-x-5s",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-5s/condition-value.png",
+      "alt": "2022 Phantom X 5S price by condition: Excellent $300-$350, Good $269-$300, Project $240-$269",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-7-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-7-5/condition-value.png",
+      "alt": "2022 Phantom X 7.5 price by condition: Excellent $270-$300, Good $193-$230, Project $150-$180",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-7",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-7/condition-value.png",
+      "alt": "2022 Phantom X 7 price by condition: Excellent $280-$320, Good $220-$270, Project $154-$210",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-9-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-9-5/condition-value.png",
+      "alt": "2022 Phantom X 9.5 price by condition: Excellent $243-$300, Good $198-$243",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2023-champions-choice-newport-1-5-plus",
+      "type": "condition-value",
+      "path": "/graphics/2023-champions-choice-newport-1-5-plus/condition-value.png",
+      "alt": "2023 Champions Choice Newport 1.5+ price by condition: Excellent $550-$620, Good $430-$550",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2023-super-select-newport",
+      "type": "condition-value",
+      "path": "/graphics/2023-super-select-newport/condition-value.png",
+      "alt": "2023 Super Select Newport price by condition: Excellent $273-$299, Good $235-$275, Project $179-$225",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2023-super-select-squareback-2",
+      "type": "condition-value",
+      "path": "/graphics/2023-super-select-squareback-2/condition-value.png",
+      "alt": "2023 Super Select Squareback 2 price by condition: Excellent $285-$335, Good $250-$310, Project $200-$232",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-11-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-11-5/condition-value.png",
+      "alt": "2024 Phantom 11.5 price by condition: Excellent $330-$368, Good $305-$340, Project $290-$305",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-11-long",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-11-long/condition-value.png",
+      "alt": "2024 Phantom 11 Long price by condition: Excellent $345-$400, Good $295-$350, Project $250-$295",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-5-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-5-5/condition-value.png",
+      "alt": "2024 Phantom 5.5 price by condition: Excellent $300-$350, Good $275-$350, Project $225-$260",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-7-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-7-5/condition-value.png",
+      "alt": "2024 Phantom 7.5 price by condition: Excellent $335-$365, Good $280-$345, Project $212-$280",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-7",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-7/condition-value.png",
+      "alt": "2024 Phantom 7 price by condition: Excellent $325-$370, Good $243-$325, Project $238-$243",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-9-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-9-5/condition-value.png",
+      "alt": "2024 Phantom 9.5 price by condition: Excellent $325-$360, Good $265-$325, Project $207-$265",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-9",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-9/condition-value.png",
+      "alt": "2024 Phantom 9 price by condition: Excellent $335-$370, Good $275-$335, Project $215-$275",
+      "placement": "market-value-section",
+      "tiers": 3
+    }
+  ],
+  "site-graphics": [
+    {
+      "type": "era-timeline",
+      "path": "/graphics/era-timeline.png",
+      "alt": "Scotty Cameron eras timeline 1995-2024: Vintage Classics and Pro Platinum (1995-2002), Studio and Innovation (2004-2009), California and Select (2012-2015), Select and Phantom (2018-2019), Modern Era (2020-2024)",
+      "placement": "era-collection-pages"
+    }
+  ],
+  "excluded": [
+    { "slug": "2005-studio-style-newport-mid", "reason": "dataConfidence=LOW" },
+    { "slug": "2009-circa-62-charcoal-mist-6", "reason": "dataConfidence=LOW" },
+    { "slug": "2021-champions-choice-flowback-5-5", "reason": "dataConfidence=LOW; partial pricing only" },
+    { "slug": "2022-monoblok-6-5", "reason": "dataConfidence=LOW; insufficient sold data" },
+    { "slug": "2022-monoblok-6", "reason": "dataConfidence=LOW; insufficient sold data" },
+    { "slug": "2023-hxxiii-newport-1-5", "reason": "dataConfidence=LOW" },
+    { "slug": "2023-my-girl", "reason": "dataConfidence=LOW; ultra-limited edition, no meaningful price range" }
+  ]
+}

@@ -1,0 +1,287 @@
+---
+export interface Props {
+  keyMarkings: string[];
+  counterfeitIndicators: string[];
+  serialNumberInfo?: string;
+  additionalNotes?: string;
+}
+
+const {
+  keyMarkings,
+  counterfeitIndicators,
+  serialNumberInfo,
+  additionalNotes,
+} = Astro.props;
+---
+
+<div class="auth-card">
+  <div class="auth-header">
+    <div class="auth-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2L3 5.5V10C3 13.87 6.08 17.5 10 18.5C13.92 17.5 17 13.87 17 10V5.5L10 2Z"
+          stroke="#2D5016" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M7 10L9 12L13 8" stroke="#2D5016" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 class="auth-title">Authentication Guide</h2>
+  </div>
+
+  <p class="auth-intro">
+    Use the following markings and indicators to verify authenticity.
+    This guide covers known legitimate identifiers and common counterfeit warning signs.
+  </p>
+
+  <div class="auth-sections">
+    <!-- Key Markings -->
+    <div class="auth-section markings">
+      <div class="section-header">
+        <div class="section-icon green" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2.5 7L5.5 10L11.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Key Markings to Verify</h3>
+      </div>
+      <ul role="list" class="checklist">
+        {keyMarkings.map(marking => (
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6.5" stroke="#2D5016" stroke-width="1"/>
+                <path d="M4.5 7L6.5 9L9.5 5" stroke="#2D5016" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>{marking}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Counterfeit Indicators -->
+    <div class="auth-section warnings">
+      <div class="section-header">
+        <div class="section-icon red" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1L13 12H1L7 1Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M7 5.5V8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <circle cx="7" cy="9.75" r="0.75" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Counterfeit Warning Signs</h3>
+      </div>
+      <ul role="list" class="warning-list">
+        {counterfeitIndicators.map(indicator => (
+          <li>
+            <span class="warning-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6.5" stroke="#C8102E" stroke-width="1"/>
+                <path d="M4.5 4.5L9.5 9.5M9.5 4.5L4.5 9.5" stroke="#C8102E" stroke-width="1.25" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>{indicator}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Serial Number -->
+    {serialNumberInfo && (
+      <div class="auth-section serial">
+        <div class="section-header">
+          <div class="section-icon navy" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="3" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M4 6H10M4 8H7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Serial Number Information</h3>
+        </div>
+        <p class="serial-text">{serialNumberInfo}</p>
+      </div>
+    )}
+
+    {/* Additional notes */}
+    {additionalNotes && (
+      <div class="auth-section notes">
+        <p class="notes-text">{additionalNotes}</p>
+      </div>
+    )}
+  </div>
+
+  <div class="auth-footer">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-width="1"/>
+      <path d="M7 6v4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      <circle cx="7" cy="4" r="0.625" fill="currentColor"/>
+    </svg>
+    <p>
+      When in doubt about a putter's authenticity, consult the Cameron Collector community
+      or request inspection by a specialist before purchase.
+    </p>
+  </div>
+</div>
+
+<style>
+  .auth-card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .auth-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem 0;
+    margin-bottom: 0.875rem;
+  }
+
+  .auth-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(45, 80, 22, 0.08);
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .auth-intro {
+    font-size: 0.9375rem;
+    color: #6B7280;
+    line-height: 1.6;
+    margin: 0 1.5rem 1.25rem;
+  }
+
+  /* Sections */
+  .auth-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .auth-section {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.green {
+    background: rgba(45, 80, 22, 0.1);
+    color: #2D5016;
+  }
+
+  .section-icon.red {
+    background: rgba(200, 16, 46, 0.08);
+    color: #C8102E;
+  }
+
+  .section-icon.navy {
+    background: rgba(26, 26, 46, 0.07);
+    color: #1A1A2E;
+  }
+
+  .section-header h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  /* Checklists */
+  .checklist,
+  .warning-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .checklist li,
+  .warning-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: #374151;
+  }
+
+  .check-icon,
+  .warning-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-top: 1px;
+  }
+
+  /* Serial number */
+  .serial-text {
+    font-size: 0.9375rem;
+    color: #374151;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Notes */
+  .notes-text {
+    font-size: 0.875rem;
+    color: #6B7280;
+    line-height: 1.6;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* Footer */
+  .auth-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 1rem 1.5rem;
+    background: #F9FAFB;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .auth-footer svg {
+    flex-shrink: 0;
+    color: #6B7280;
+    margin-top: 2px;
+  }
+
+  .auth-footer p {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    line-height: 1.5;
+    margin: 0;
+  }
+</style>

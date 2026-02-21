@@ -1,0 +1,400 @@
+---
+import Navigation from '../components/Navigation.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Footer from '../components/Footer.astro';
+import BaseHead from '../components/BaseHead.astro';
+import '../styles/global.css';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  // displayTitle is the short h1 heading; title is the full SEO page title
+  displayTitle?: string;
+  description: string;
+  collectionType: 'era' | 'family' | 'type';
+  breadcrumbs: BreadcrumbItem[];
+  itemCount: number;
+  years?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title,
+  displayTitle,
+  description,
+  collectionType,
+  breadcrumbs,
+  itemCount,
+  years,
+  canonicalUrl,
+} = Astro.props;
+
+const headingTitle = displayTitle ?? title;
+
+const badgeLabel = {
+  era: 'ERA',
+  family: 'FAMILY',
+  type: 'TYPE',
+}[collectionType];
+
+const siteUrl = 'https://puttertrader.com';
+const pageUrl = canonicalUrl ?? `${siteUrl}${Astro.url.pathname}`;
+
+// ── Schema: Article ──────────────────────────────────────────────────────────
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: { '@type': 'Organization', name: 'Putter Trader', url: siteUrl },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Putter Trader',
+    url: siteUrl,
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/images/logo.png` },
+  },
+  datePublished: '2026-02-01',
+  dateModified: '2026-02-20',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+};
+
+// ── Schema: BreadcrumbList ────────────────────────────────────────────────────
+// Build from breadcrumbs prop
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs
+    .filter(b => b.href)
+    .map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.label,
+      item: b.href!.startsWith('http') ? b.href : `${siteUrl}${b.href}`,
+    }))
+    .concat(
+      breadcrumbs.at(-1)?.href
+        ? []
+        : [{
+            '@type': 'ListItem',
+            position: breadcrumbs.filter(b => b.href).length + 1,
+            name: breadcrumbs.at(-1)?.label ?? title,
+            item: pageUrl,
+          }]
+    ),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      canonicalUrl={pageUrl}
+      schemas={[articleSchema, breadcrumbSchema]}
+    />
+  </head>
+
+  <body class="collection-body">
+    <Navigation currentPath={Astro.url.pathname} />
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-bar">
+      <div class="container">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
+    </div>
+
+    <!-- Collection header -->
+    <header class="collection-header" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="header-inner">
+          <div class="header-meta">
+            <span class="type-badge" aria-label={`Collection type: ${collectionType}`}>{badgeLabel}</span>
+            {years && <span class="header-years">{years}</span>}
+          </div>
+          <h1 id="collection-title" class="header-title">{headingTitle}</h1>
+          <p class="header-desc">{description}</p>
+          <div class="header-count">
+            <span class="count-number">{itemCount}</span>
+            <span class="count-label">{itemCount === 1 ? 'model' : 'models'}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content with sort bar + grid -->
+    <main class="collection-main" id="main-content">
+      <div class="container">
+        <!-- Sort bar -->
+        <div class="sort-bar" role="toolbar" aria-label="Sort putters">
+          <span class="sort-label">Sort by</span>
+          <div class="sort-buttons">
+            <button class="sort-btn active" data-sort="year" type="button">
+              Year
+            </button>
+            <button class="sort-btn" data-sort="name" type="button">
+              Name
+            </button>
+            <button class="sort-btn" data-sort="price" type="button">
+              Price
+            </button>
+          </div>
+        </div>
+
+        <!-- Putter grid (slotted content) -->
+        <div class="putters-grid" id="putters-grid">
+          <slot />
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<script>
+  // Client-side sort — reads data attributes off each card
+  const sortButtons = document.querySelectorAll<HTMLButtonElement>('.sort-btn');
+  const grid = document.getElementById('putters-grid');
+
+  if (grid && sortButtons.length) {
+    const getCards = () => Array.from(grid.querySelectorAll<HTMLElement>('[data-year]'));
+
+    const parsePrice = (priceStr: string): number => {
+      // Extract first number from price range like "$200-$400"
+      const match = priceStr.replace(/,/g, '').match(/\d+/);
+      return match ? parseInt(match[0], 10) : 0;
+    };
+
+    sortButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sortKey = btn.dataset.sort as 'year' | 'name' | 'price';
+
+        // Update active state
+        sortButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = getCards();
+
+        cards.sort((a, b) => {
+          if (sortKey === 'year') {
+            return parseInt(a.dataset.year ?? '0') - parseInt(b.dataset.year ?? '0');
+          }
+          if (sortKey === 'name') {
+            return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+          }
+          if (sortKey === 'price') {
+            return parsePrice(a.dataset.price ?? '0') - parsePrice(b.dataset.price ?? '0');
+          }
+          return 0;
+        });
+
+        // Re-append in sorted order
+        cards.forEach(card => grid.appendChild(card));
+      });
+    });
+  }
+</script>
+
+<style>
+  .collection-body {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Breadcrumb bar */
+  .breadcrumb-bar {
+    background: #F9FAFB;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  /* Header */
+  .collection-header {
+    background: #1A1A2E;
+    color: #fff;
+    padding-block: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle texture */
+  .collection-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  /* Bottom accent */
+  .collection-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2D5016, #1A1A2E 80%);
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .type-badge {
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.625rem;
+    background: #2D5016;
+    color: #fff;
+    border-radius: 3px;
+  }
+
+  .header-years {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.45);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .header-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+  }
+
+  .header-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+    margin: 0 0 1.5rem;
+    max-width: 60ch;
+  }
+
+  .header-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+  }
+
+  .count-number {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count-label {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  /* Main */
+  .collection-main {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Sort bar */
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #F3F4F6;
+    flex-wrap: wrap;
+  }
+
+  .sort-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    flex-shrink: 0;
+  }
+
+  .sort-buttons {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .sort-btn {
+    min-height: 36px;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6B7280;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: -0.005em;
+  }
+
+  .sort-btn:hover {
+    color: #1A1A2E;
+    border-color: #D1D5DB;
+    background: #F9FAFB;
+  }
+
+  .sort-btn.active {
+    color: #fff;
+    background: #1A1A2E;
+    border-color: #1A1A2E;
+    font-weight: 600;
+  }
+
+  /* Putter grid */
+  .putters-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 480px) {
+    .putters-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .putters-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 1200px) {
+    .putters-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionLayout from '../../../layouts/CollectionLayout.astro';
+import PutterCard from '../../../components/PutterCard.astro';
+import collectionsData from '../../../data/collections.json';
+import { eraMeta } from '../../../data/meta';
+
+export async function getStaticPaths() {
+  const allPutters = await getCollection('putters');
+  const putterMap = Object.fromEntries(
+    allPutters.map(p => [p.id.replace(/\.md$/, ''), p])
+  );
+
+  return collectionsData.eras.map(era => ({
+    params: { slug: era.slug },
+    props: {
+      era,
+      putters: era.members
+        .map(slug => putterMap[slug])
+        .filter(Boolean),
+    },
+  }));
+}
+
+const { era, putters } = Astro.props;
+
+const meta = eraMeta[era.slug];
+const seoTitle = meta?.title ?? `${era.name} | Putter Trader`;
+const seoDescription = meta?.description ?? era.description;
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Collections', href: '/collections/' },
+  { label: 'By Era', href: '/collections/era/' },
+  { label: era.name },
+];
+---
+
+<CollectionLayout
+  title={seoTitle}
+  displayTitle={era.name}
+  description={seoDescription}
+  collectionType="era"
+  breadcrumbs={breadcrumbs}
+  itemCount={putters.length}
+  years={era.years}
+>
+  {putters.map(putter => (
+    <PutterCard
+      title={putter.data.title}
+      slug={putter.id.replace(/\.md$/, '')}
+      year={putter.data.year}
+      priceRange={putter.data.priceRange}
+      type={putter.data.type}
+      family={putter.data.family}
+      era={putter.data.era}
+      dataConfidence={putter.data.dataConfidence}
+    />
+  ))}
+</CollectionLayout>

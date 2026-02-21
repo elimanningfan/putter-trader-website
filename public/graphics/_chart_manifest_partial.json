@@ -1,0 +1,357 @@
+{
+  "charts": [
+    {
+      "slug": "1995-napa",
+      "type": "condition-value",
+      "path": "/graphics/1995-napa/condition-value.png",
+      "alt": "1995 Napa price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2000-pro-platinum-laguna-2",
+      "type": "condition-value",
+      "path": "/graphics/2000-pro-platinum-laguna-2/condition-value.png",
+      "alt": "2000 Pro Platinum Laguna 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2001-pro-platinum-laguna-mid-slant",
+      "type": "condition-value",
+      "path": "/graphics/2001-pro-platinum-laguna-mid-slant/condition-value.png",
+      "alt": "2001 Pro Platinum Laguna Mid Slant price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-newport-mid-slant",
+      "type": "condition-value",
+      "path": "/graphics/2002-newport-mid-slant/condition-value.png",
+      "alt": "2002 Newport Mid Slant price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-pro-platinum-laguna-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2002-pro-platinum-laguna-2-5/condition-value.png",
+      "alt": "2002 Pro Platinum Laguna 2 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-studio-design-2",
+      "type": "condition-value",
+      "path": "/graphics/2002-studio-design-2/condition-value.png",
+      "alt": "2002 Studio Design 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2002-studio-stainless-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2002-studio-stainless-newport-2/condition-value.png",
+      "alt": "2002 Studio Stainless Newport 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2004-futura",
+      "type": "condition-value",
+      "path": "/graphics/2004-futura/condition-value.png",
+      "alt": "2004 Futura price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2005-studio-style-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2005-studio-style-newport-2/condition-value.png",
+      "alt": "2005 Studio Style Newport 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2007-futura-5w",
+      "type": "condition-value",
+      "path": "/graphics/2007-futura-5w/condition-value.png",
+      "alt": "2007 Futura 5W price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2008-detour-newport-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2008-detour-newport-2-5/condition-value.png",
+      "alt": "2008 Detour Newport 2 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2009-circa-62-charcoal-mist-3",
+      "type": "condition-value",
+      "path": "/graphics/2009-circa-62-charcoal-mist-3/condition-value.png",
+      "alt": "2009 Circa 62 Charcoal Mist 3 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2012-california-sonoma",
+      "type": "condition-value",
+      "path": "/graphics/2012-california-sonoma/condition-value.png",
+      "alt": "2012 California Sonoma price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2013-california-del-mar",
+      "type": "condition-value",
+      "path": "/graphics/2013-california-del-mar/condition-value.png",
+      "alt": "2013 California Del Mar price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2013-select-golo",
+      "type": "condition-value",
+      "path": "/graphics/2013-select-golo/condition-value.png",
+      "alt": "2013 Select Golo price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2014-select-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2014-select-newport-2/condition-value.png",
+      "alt": "2014 Select Newport 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2015-futura-x",
+      "type": "condition-value",
+      "path": "/graphics/2015-futura-x/condition-value.png",
+      "alt": "2015 Futura X price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2015-golo-5",
+      "type": "condition-value",
+      "path": "/graphics/2015-golo-5/condition-value.png",
+      "alt": "2015 Golo 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2018-select-fastback",
+      "type": "condition-value",
+      "path": "/graphics/2018-select-fastback/condition-value.png",
+      "alt": "2018 Select Fastback price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2018-select-squareback",
+      "type": "condition-value",
+      "path": "/graphics/2018-select-squareback/condition-value.png",
+      "alt": "2018 Select Squareback price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-phantom-x-8-5",
+      "type": "condition-value",
+      "path": "/graphics/2019-phantom-x-8-5/condition-value.png",
+      "alt": "2019 Phantom X 8 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-select-fastback-2",
+      "type": "condition-value",
+      "path": "/graphics/2019-select-fastback-2/condition-value.png",
+      "alt": "2019 Select Fastback 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2019-select-squareback-1-5",
+      "type": "condition-value",
+      "path": "/graphics/2019-select-squareback-1-5/condition-value.png",
+      "alt": "2019 Select Squareback 1 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport-2-5",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport-2-5/condition-value.png",
+      "alt": "2020 Special Select Newport 2 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport-2/condition-value.png",
+      "alt": "2020 Special Select Newport 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2020-special-select-newport",
+      "type": "condition-value",
+      "path": "/graphics/2020-special-select-newport/condition-value.png",
+      "alt": "2020 Special Select Newport price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2021-champions-choice-newport-2",
+      "type": "condition-value",
+      "path": "/graphics/2021-champions-choice-newport-2/condition-value.png",
+      "alt": "2021 Champions Choice Newport 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2021-phantom-x-5-5",
+      "type": "condition-value",
+      "path": "/graphics/2021-phantom-x-5-5/condition-value.png",
+      "alt": "2021 Phantom X 5 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2021-phantom-x-5",
+      "type": "condition-value",
+      "path": "/graphics/2021-phantom-x-5/condition-value.png",
+      "alt": "2021 Phantom X 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-11-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-11-5/condition-value.png",
+      "alt": "2022 Phantom X 11 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2022-phantom-x-5s",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-5s/condition-value.png",
+      "alt": "2022 Phantom X 5S price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-7-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-7-5/condition-value.png",
+      "alt": "2022 Phantom X 7 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-7",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-7/condition-value.png",
+      "alt": "2022 Phantom X 7 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2022-phantom-x-9-5",
+      "type": "condition-value",
+      "path": "/graphics/2022-phantom-x-9-5/condition-value.png",
+      "alt": "2022 Phantom X 9 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2023-champions-choice-newport-1-5-plus",
+      "type": "condition-value",
+      "path": "/graphics/2023-champions-choice-newport-1-5-plus/condition-value.png",
+      "alt": "2023 Champions Choice Newport 1 5 Plus price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 2
+    },
+    {
+      "slug": "2023-super-select-newport",
+      "type": "condition-value",
+      "path": "/graphics/2023-super-select-newport/condition-value.png",
+      "alt": "2023 Super Select Newport price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2023-super-select-squareback-2",
+      "type": "condition-value",
+      "path": "/graphics/2023-super-select-squareback-2/condition-value.png",
+      "alt": "2023 Super Select Squareback 2 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-11-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-11-5/condition-value.png",
+      "alt": "2024 Phantom 11 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-11-long",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-11-long/condition-value.png",
+      "alt": "2024 Phantom 11 Long price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-5-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-5-5/condition-value.png",
+      "alt": "2024 Phantom 5 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-7-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-7-5/condition-value.png",
+      "alt": "2024 Phantom 7 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-7",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-7/condition-value.png",
+      "alt": "2024 Phantom 7 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-9-5",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-9-5/condition-value.png",
+      "alt": "2024 Phantom 9 5 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    },
+    {
+      "slug": "2024-phantom-9",
+      "type": "condition-value",
+      "path": "/graphics/2024-phantom-9/condition-value.png",
+      "alt": "2024 Phantom 9 price by condition chart",
+      "placement": "market-value-section",
+      "tiers": 3
+    }
+  ],
+  "errors": []
+}

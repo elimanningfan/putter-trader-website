@@ -1,0 +1,292 @@
+---
+export interface SpecRow {
+  label: string;
+  value: string;
+  note?: string;
+  unconfirmed?: boolean;
+}
+
+export interface Props {
+  specs: SpecRow[];
+  additionalSpecs?: SpecRow[];
+  title?: string;
+  defaultExpanded?: boolean;
+}
+
+const {
+  specs,
+  additionalSpecs,
+  title = 'Technical Specifications',
+  defaultExpanded = false,
+} = Astro.props;
+
+const hasAdditional = additionalSpecs && additionalSpecs.length > 0;
+const expandId = `specs-additional-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class="specs-table-wrapper">
+  <h2 class="specs-title">{title}</h2>
+
+  <table class="specs-table" role="table">
+    <caption class="sr-only">{title}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Specification</th>
+        <th scope="col">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      {specs.map((spec, index) => (
+        <tr class={index % 2 === 0 ? 'even' : 'odd'}>
+          <td class="spec-label">
+            {spec.label}
+          </td>
+          <td class="spec-value">
+            <span class={spec.unconfirmed ? 'unconfirmed' : ''}>
+              {spec.value}
+              {spec.unconfirmed && <span class="unconfirmed-flag" title="Specification not independently verified"> (Unconfirmed)</span>}
+            </span>
+            {spec.note && <span class="spec-note">{spec.note}</span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {hasAdditional && (
+    <div class="additional-specs">
+      <button
+        class="expand-button"
+        type="button"
+        aria-expanded={defaultExpanded ? 'true' : 'false'}
+        aria-controls={expandId}
+      >
+        <span class="expand-label">Show additional specifications</span>
+        <span class="expand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+
+      <div
+        id={expandId}
+        class={`additional-panel ${defaultExpanded ? 'is-open' : ''}`}
+        aria-hidden={defaultExpanded ? 'false' : 'true'}
+      >
+        <table class="specs-table additional-table" role="table">
+          <caption class="sr-only">Additional specifications</caption>
+          <tbody>
+            {additionalSpecs!.map((spec, index) => (
+              <tr class={index % 2 === 0 ? 'even' : 'odd'}>
+                <td class="spec-label">{spec.label}</td>
+                <td class="spec-value">
+                  <span class={spec.unconfirmed ? 'unconfirmed' : ''}>
+                    {spec.value}
+                    {spec.unconfirmed && <span class="unconfirmed-flag" title="Specification not independently verified"> (Unconfirmed)</span>}
+                  </span>
+                  {spec.note && <span class="spec-note">{spec.note}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )}
+
+  <p class="specs-footnote">
+    Specifications sourced from available documentation. Items marked (Unconfirmed) have not been independently verified.
+  </p>
+</div>
+
+<script>
+  const expandButtons = document.querySelectorAll('.expand-button');
+
+  expandButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      const panelId = button.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const label = button.querySelector('.expand-label');
+
+      button.setAttribute('aria-expanded', String(!isExpanded));
+      if (panel) {
+        panel.setAttribute('aria-hidden', String(isExpanded));
+        panel.classList.toggle('is-open', !isExpanded);
+      }
+      button.classList.toggle('is-open', !isExpanded);
+
+      if (label) {
+        label.textContent = isExpanded
+          ? 'Show additional specifications'
+          : 'Hide additional specifications';
+      }
+    });
+  });
+</script>
+
+<style>
+  .specs-table-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .specs-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0 0 1.25rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #E5E7EB;
+    letter-spacing: -0.01em;
+  }
+
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.9375rem;
+  }
+
+  thead {
+    display: none; /* Labels are in the cell themselves */
+  }
+
+  tbody tr.even {
+    background-color: #fff;
+  }
+
+  tbody tr.odd {
+    background-color: #F9FAFB;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .spec-label {
+    width: 40%;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    vertical-align: top;
+    border-right: 1px solid #F3F4F6;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .spec-label {
+      white-space: normal;
+    }
+  }
+
+  .spec-value {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    color: #1A1A2E;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .unconfirmed {
+    color: #6B7280;
+  }
+
+  .unconfirmed-flag {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    font-style: italic;
+  }
+
+  .spec-note {
+    display: block;
+    font-size: 0.8125rem;
+    color: #6B7280;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  /* Additional specs */
+  .additional-specs {
+    margin-top: 0.5rem;
+  }
+
+  .expand-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6B7280;
+    text-align: left;
+    transition: background-color 0.15s, color 0.15s;
+    min-height: 44px;
+  }
+
+  .expand-button:hover {
+    background: #F3F4F6;
+    color: #1A1A2E;
+  }
+
+  .expand-label {
+    flex: 1;
+  }
+
+  .expand-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    display: flex;
+  }
+
+  .expand-button.is-open .expand-icon {
+    transform: rotate(180deg);
+  }
+
+  .additional-panel {
+    display: none;
+    margin-top: 0.5rem;
+  }
+
+  .additional-panel.is-open {
+    display: block;
+  }
+
+  .additional-table {
+    border-radius: 6px;
+  }
+
+  /* Footnote */
+  .specs-footnote {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: #6B7280;
+    font-style: italic;
+    line-height: 1.5;
+  }
+</style>

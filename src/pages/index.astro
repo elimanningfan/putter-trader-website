@@ -1,0 +1,1005 @@
+---
+import { getCollection } from 'astro:content';
+import Navigation from '../components/Navigation.astro';
+import PutterCard from '../components/PutterCard.astro';
+import Footer from '../components/Footer.astro';
+import BaseHead from '../components/BaseHead.astro';
+import collectionsData from '../data/collections.json';
+import '../styles/global.css';
+
+const siteUrl = 'https://puttertrader.com';
+const homeTitle = 'Putter Trader | Scotty Cameron Putter Values & Reference Guide';
+const homeDescription = 'The independent reference for Scotty Cameron putter valuation. Real market data, verified specifications, and authentication guidance for 51 models from 1995\u20132024.';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Putter Trader',
+  url: siteUrl,
+  description: 'Independent value, specs, and authentication guide for 51 Scotty Cameron putter models (1995-2024). Not affiliated with Scotty Cameron, Titleist, or Acushnet.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${siteUrl}/putters/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Putter Trader',
+  url: siteUrl,
+  description: 'Independent informational resource covering Scotty Cameron putter values, specifications, and authentication. Not affiliated with Scotty Cameron, Titleist, or Acushnet.',
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/images/logo.png`,
+  },
+  sameAs: [],
+};
+
+// Featured putter slugs (in display order)
+const FEATURED_SLUGS = [
+  '1995-napa',
+  '2020-special-select-newport-2',
+  '2021-champions-choice-newport-2',
+  '2009-circa-62-charcoal-mist-3',
+  '2022-phantom-x-5s',
+  '2024-phantom-9-5',
+];
+
+const allPutters = await getCollection('putters');
+
+// Build a slug→entry map
+const putterMap = Object.fromEntries(
+  allPutters.map(p => [p.id.replace(/\.md$/, ''), p])
+);
+
+// Get featured putters in order, skip any that don't exist
+const featuredPutters = FEATURED_SLUGS
+  .map(slug => putterMap[slug])
+  .filter(Boolean);
+
+const eras = collectionsData.eras;
+
+// Family display list — sourced from collections.json so links are always valid
+const displayFamilies = collectionsData.families.map(f => ({ name: f.name, slug: f.slug }));
+
+const pricingTypes = collectionsData.types;
+
+const typeIcons: Record<string, string> = {
+  blade: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="12" width="24" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4 16H28" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/><rect x="4" y="13" width="8" height="6" rx="0.5" fill="currentColor" opacity="0.12"/></svg>`,
+  'mid-mallet': `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="11" width="22" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M25 14H29V18H25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="3" y="11" width="9" height="10" rx="1" fill="currentColor" opacity="0.12"/></svg>`,
+  mallet: `<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="10" width="26" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="10" width="10" height="12" rx="1.5" fill="currentColor" opacity="0.12"/><path d="M3 16H29" stroke="currentColor" stroke-width="1" opacity="0.3"/></svg>`,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={homeTitle}
+      description={homeDescription}
+      canonicalUrl={`${siteUrl}/`}
+      schemas={[websiteSchema, organizationSchema]}
+    />
+  </head>
+
+  <body class="home-body">
+    <Navigation currentPath="/" />
+
+    <main id="main-content">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+      </div>
+      <div class="container hero-container">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Independent · Data-Driven · No Affiliation</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-heading">
+          The Independent Resource<br/>
+          <em>for Scotty Cameron</em><br/>
+          Putter Valuation
+        </h1>
+
+        <p class="hero-sub">
+          Real market data, verified specifications, and authentication guidance
+          for every major Scotty Cameron model from 1995 through 2024.
+        </p>
+
+        <div class="hero-stats" role="list" aria-label="Site statistics">
+          <div class="stat" role="listitem">
+            <span class="stat-number">51</span>
+            <span class="stat-label">Models</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Condition Tiers</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem">
+            <span class="stat-number">eBay</span>
+            <span class="stat-label">Sold Listings</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem">
+            <span class="stat-number">30yr</span>
+            <span class="stat-label">1995–2024</span>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="/putters/" class="btn-primary">
+            Browse All Putters
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="/collections/era/" class="btn-secondary">
+            Browse by Era
+          </a>
+        </div>
+      </div>
+
+      <!-- Decorative rule -->
+      <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================== FEATURED PUTTERS ===================== -->
+    <section class="section section--white" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label" aria-hidden="true">— Reference Models</div>
+          <h2 id="featured-heading" class="section-title">Featured Models</h2>
+          <p class="section-desc">
+            Representative models from across the Cameron catalog — spanning vintage collectibles,
+            modern production, and limited editions.
+          </p>
+        </div>
+
+        <div class="putters-grid">
+          {featuredPutters.map(putter => (
+            <PutterCard
+              title={putter.data.title}
+              slug={putter.id.replace(/\.md$/, '')}
+              year={putter.data.year}
+              priceRange={putter.data.priceRange}
+              type={putter.data.type}
+              family={putter.data.family}
+              era={putter.data.era}
+              dataConfidence={putter.data.dataConfidence}
+            />
+          ))}
+        </div>
+
+        <div class="section-cta-row">
+          <a href="/putters/" class="view-all-link">
+            View all {allPutters.length} putters
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSE BY ERA ===================== -->
+    <section class="section section--gray" aria-labelledby="era-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label" aria-hidden="true">— Collections</div>
+          <h2 id="era-heading" class="section-title">Browse by Era</h2>
+          <p class="section-desc">
+            Three decades of Scotty Cameron design, organized by production period.
+          </p>
+        </div>
+
+        <div class="era-grid">
+          {eras.map((era, index) => (
+            <a href={`/collections/era/${era.slug}/`} class="era-card" aria-label={`${era.name} — ${era.count} models`}>
+              <div class="era-card-inner">
+                <div class="era-index" aria-hidden="true">0{index + 1}</div>
+                <div class="era-years">{era.years}</div>
+                <h3 class="era-name">{era.name}</h3>
+                <p class="era-desc">{era.description}</p>
+                <div class="era-footer">
+                  <span class="era-count">{era.count} models</span>
+                  <span class="era-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSE BY TYPE ===================== -->
+    <section class="section section--white" aria-labelledby="type-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label" aria-hidden="true">— Putter Types</div>
+          <h2 id="type-heading" class="section-title">Browse by Type</h2>
+          <p class="section-desc">
+            Three distinct head profiles, each suited to a different stroke style.
+          </p>
+        </div>
+
+        <div class="type-grid">
+          {pricingTypes.map(ptype => (
+            <a href={`/collections/type/${ptype.slug}/`} class="type-card">
+              <div class="type-icon" aria-hidden="true" set:html={typeIcons[ptype.slug] ?? ''} />
+              <h3 class="type-name">{ptype.name}</h3>
+              <p class="type-desc">{ptype.description}</p>
+              <div class="type-footer">
+                <span class="type-count">{ptype.count} models</span>
+                <span class="type-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSE BY FAMILY ===================== -->
+    <section class="section section--gray" aria-labelledby="family-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label" aria-hidden="true">— Model Families</div>
+          <h2 id="family-heading" class="section-title">Browse by Family</h2>
+          <p class="section-desc">
+            Navigate by production line — from the original 1995 Classics to the 2024 Phantom generation.
+          </p>
+        </div>
+
+        <nav aria-label="Browse by model family">
+          <ul class="family-grid" role="list">
+            {displayFamilies.map(family => (
+              <li>
+                <a href={`/collections/family/${family.slug}/`} class="family-tag">
+                  {family.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section section--white" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <div class="section-label" aria-hidden="true">— About This Site</div>
+            <h2 id="about-heading" class="section-title">What Putter Trader Covers</h2>
+            <p>
+              Putter Trader is a purpose-built reference site for buyers, sellers, and collectors
+              who want factual information about Scotty Cameron putters. Every page on this site
+              is sourced from eBay sold listings researched in late 2025 and early 2026.
+            </p>
+            <p>
+              Prices are presented in three condition tiers — Excellent, Good, and Project — so you
+              know what the market actually pays, not what sellers hope to get.
+            </p>
+            <p>
+              We cover 51 models spanning three decades, from the original 1995 Classics Napa
+              through the 2024 Phantom line. Disputed specifications are flagged explicitly as
+              "(Unconfirmed)." Models with limited market data carry explicit confidence ratings.
+              We do not publish price ranges we cannot support with sold listing data.
+            </p>
+            <p class="about-disclosure">
+              This site is independent. We have no affiliation with Scotty Cameron, Titleist,
+              or Acushnet.
+            </p>
+          </div>
+
+          <aside class="methodology-card" aria-label="Data methodology">
+            <div class="method-header">
+              <div class="method-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2L3 5.5V10C3 13.87 6.08 17.5 10 18.5C13.92 17.5 17 13.87 17 10V5.5L10 2Z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Data Methodology</h3>
+            </div>
+            <ul class="method-list" role="list">
+              <li>
+                <span class="method-bullet" aria-hidden="true">01</span>
+                <span>Prices sourced exclusively from eBay "Sold" listings — not asking prices</span>
+              </li>
+              <li>
+                <span class="method-bullet" aria-hidden="true">02</span>
+                <span>Research window: late 2025 through early 2026</span>
+              </li>
+              <li>
+                <span class="method-bullet" aria-hidden="true">03</span>
+                <span>Three condition tiers: Excellent, Good, and Project</span>
+              </li>
+              <li>
+                <span class="method-bullet" aria-hidden="true">04</span>
+                <span>Confidence ratings: HIGH / MEDIUM / LOW based on listing volume</span>
+              </li>
+              <li>
+                <span class="method-bullet" aria-hidden="true">05</span>
+                <span>Disputed specs flagged (Unconfirmed) throughout</span>
+              </li>
+            </ul>
+            <a href="/about/#methodology" class="method-link">
+              Full methodology →
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* =====================
+     Global home body
+  ===================== */
+  .home-body {
+    background: #fff;
+  }
+
+  /* =====================
+     HERO
+  ===================== */
+  .hero {
+    position: relative;
+    background: #1A1A2E;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Subtle grid pattern */
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Gradient fade at bottom */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, rgba(26,26,46,0.6));
+    pointer-events: none;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-container {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-container {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  /* Eyebrow */
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.5rem;
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    background: #2D5016;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Heading */
+  .hero-heading {
+    font-size: clamp(2rem, 5.5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin: 0 0 1.5rem;
+    max-width: 14ch;
+  }
+
+  .hero-heading em {
+    font-style: normal;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Sub */
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 52ch;
+    margin: 0 0 2.5rem;
+  }
+
+  /* Stats */
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* CTAs */
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    background: #2D5016;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover {
+    background: #3a6520;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.25);
+    text-decoration: none;
+  }
+
+  .hero-rule {
+    position: relative;
+    z-index: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  /* =====================
+     Sections
+  ===================== */
+  .section {
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 5rem;
+    }
+  }
+
+  .section--white { background: #fff; }
+  .section--gray  { background: #F9FAFB; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #F3F4F6; }
+
+  /* Section header */
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6B7280;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #1A1A2E;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: #6B7280;
+    max-width: 60ch;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* =====================
+     Featured putters grid
+  ===================== */
+  .putters-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 480px) {
+    .putters-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .putters-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .section-cta-row {
+    border-top: 1px solid #F3F4F6;
+    padding-top: 1.5rem;
+  }
+
+  .view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1A1A2E;
+    text-decoration: none;
+    min-height: 44px;
+    transition: color 0.15s;
+  }
+
+  .view-all-link:hover {
+    color: #2D5016;
+    text-decoration: none;
+  }
+
+  /* =====================
+     Era cards
+  ===================== */
+  .era-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .era-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .era-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .era-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    min-height: 44px;
+  }
+
+  .era-card:hover {
+    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.08);
+    border-color: #D1D5DB;
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .era-card-inner {
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .era-index {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #E5E7EB;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .era-years {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #6B7280;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .era-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0 0 0.625rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .era-desc {
+    font-size: 0.875rem;
+    color: #6B7280;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+
+  .era-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .era-count {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #6B7280;
+  }
+
+  .era-arrow {
+    color: #D1D5DB;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .era-card:hover .era-arrow {
+    color: #1A1A2E;
+    transform: translateX(3px);
+  }
+
+  /* =====================
+     Type cards
+  ===================== */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .type-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .type-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: #fff;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    min-height: 44px;
+  }
+
+  .type-card:hover {
+    border-color: #1A1A2E;
+    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.08);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .type-icon {
+    color: #1A1A2E;
+    margin-bottom: 1rem;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+  }
+
+  .type-name {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: #1A1A2E;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .type-desc {
+    font-size: 0.875rem;
+    color: #6B7280;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+
+  .type-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .type-count {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #6B7280;
+  }
+
+  .type-arrow {
+    font-size: 1rem;
+    color: #D1D5DB;
+    transition: color 0.15s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .type-card:hover .type-arrow {
+    color: #1A1A2E;
+    transform: translateX(3px);
+  }
+
+  /* =====================
+     Family tags
+  ===================== */
+  .family-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .family-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .family-tag:hover {
+    background: #1A1A2E;
+    border-color: #1A1A2E;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* =====================
+     About section
+  ===================== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .about-content .section-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .about-content .section-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-content p {
+    font-size: 0.9375rem;
+    color: #374151;
+    line-height: 1.75;
+    margin: 0 0 1.125rem;
+    max-width: 68ch;
+  }
+
+  .about-disclosure {
+    color: #6B7280 !important;
+    font-style: italic;
+    font-size: 0.875rem !important;
+  }
+
+  /* Methodology card */
+  .methodology-card {
+    background: #1A1A2E;
+    border-radius: 10px;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .method-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(45, 80, 22, 0.3);
+    color: #6aaa40;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .method-header h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .method-list {
+    list-style: none;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .method-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .method-bullet {
+    font-size: 0.6875rem;
+    font-weight: 800;
+    color: #2D5016;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+    background: rgba(45,80,22,0.25);
+    padding: 0.125rem 0.375rem;
+    border-radius: 3px;
+  }
+
+  .method-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    transition: color 0.15s;
+  }
+
+  .method-link:hover {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+  }
+</style>

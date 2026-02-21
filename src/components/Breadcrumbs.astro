@@ -1,0 +1,90 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+
+  <ol role="list">
+    {items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <li>
+          {isLast ? (
+            <span aria-current="page">{item.label}</span>
+          ) : (
+            <>
+              <a href={item.href}>{item.label}</a>
+              <span class="separator" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M4.5 2.5L7.5 6L4.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    padding-block: 0.875rem;
+  }
+
+  ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+
+  a {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    text-decoration: none;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.125rem;
+    transition: color 0.15s;
+    border-radius: 2px;
+  }
+
+  a:hover {
+    color: #1A1A2E;
+    text-decoration: none;
+  }
+
+  span[aria-current="page"] {
+    font-size: 0.8125rem;
+    color: #1A1A2E;
+    font-weight: 500;
+    padding-inline: 0.125rem;
+  }
+
+  .separator {
+    color: #D1D5DB;
+    display: flex;
+    align-items: center;
+    margin-inline: 0.125rem;
+  }
+</style>

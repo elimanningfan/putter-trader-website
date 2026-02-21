@@ -1,0 +1,241 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  explore: [
+    { href: '/putters/', label: 'All Putters' },
+    { href: '/collections/era/', label: 'Browse by Era' },
+    { href: '/collections/family/', label: 'Browse by Family' },
+    { href: '/collections/type/', label: 'Browse by Type' },
+  ],
+  site: [
+    { href: '/about/', label: 'About' },
+    { href: '/about/#methodology', label: 'Methodology' },
+    { href: '/about/#disclaimer', label: 'Disclaimer' },
+    { href: '/sitemap-index.xml', label: 'Sitemap' },
+  ],
+};
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="Putter Trader — Home">
+          <span class="logo-mark" aria-hidden="true">PT</span>
+          <span class="logo-text">Putter Trader</span>
+        </a>
+        <p class="footer-tagline">
+          Independent Scotty Cameron putter valuation and reference guide.
+          Covering 51 models from 1995–2024.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav-group">
+          <h3>Explore</h3>
+          <ul role="list">
+            {footerLinks.explore.map(link => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-nav-group">
+          <h3>Site</h3>
+          <ul role="list">
+            {footerLinks.site.map(link => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="legal-disclaimer" role="note" aria-label="Legal disclaimer">
+        <p>
+          Putter Trader is an independent informational resource and is not affiliated with,
+          endorsed by, or sponsored by Scotty Cameron, Titleist, or Acushnet Holdings Corp.
+          All brand names, trademarks, and product names are the property of their respective
+          owners and are used here solely for identification and informational purposes.
+        </p>
+        <p>
+          All pricing data is sourced from publicly available secondary market sales records.
+          Prices shown are for informational purposes only and do not constitute an offer to
+          buy or sell. Market values fluctuate — always verify current prices before transacting.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; {currentYear} Putter Trader. All rights reserved.</span>
+        <span class="separator" aria-hidden="true">·</span>
+        <span>Prices updated February 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #1A1A2E;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    padding-block: 3rem 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-inner { padding-inline: 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-inner { padding-inline: 2rem; }
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  @media (min-width: 768px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-top {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  /* Brand */
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo:hover { text-decoration: none; }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: #2D5016;
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: -0.01em;
+  }
+
+  .footer-tagline {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 36ch;
+    margin: 0;
+  }
+
+  /* Nav */
+  .footer-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-nav-group h3 {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0 0 1rem 0;
+  }
+
+  .footer-nav-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-nav-group a {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.15s;
+    display: inline-block;
+    min-height: 28px;
+    line-height: 28px;
+  }
+
+  .footer-nav-group a:hover {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+  }
+
+  /* Bottom */
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .legal-disclaimer {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .legal-disclaimer p {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+  }
+
+  .legal-disclaimer p + p {
+    margin-top: 0.75rem;
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.35);
+    flex-wrap: wrap;
+  }
+
+  .separator {
+    color: rgba(255, 255, 255, 0.2);
+  }
+</style>

@@ -1,0 +1,268 @@
+---
+export interface PriceTier {
+  label: 'Excellent' | 'Good' | 'Project';
+  priceRange: string;
+  description?: string;
+  note?: string;
+}
+
+export interface Props {
+  modelName: string;
+  priceRange: string; // Overall range for schema/display
+  tiers?: PriceTier[];
+  lastUpdated?: string;
+  dataConfidence?: string;
+  sticky?: boolean;
+}
+
+const {
+  modelName,
+  priceRange,
+  tiers,
+  lastUpdated = 'February 2026',
+  dataConfidence = 'MEDIUM',
+  sticky = true,
+} = Astro.props;
+
+// Default tiers if not provided
+const priceTiers: PriceTier[] = tiers ?? [
+  {
+    label: 'Excellent',
+    priceRange: priceRange,
+    description: 'Original finish, minimal wear, complete with headcover',
+  },
+  {
+    label: 'Good',
+    priceRange: 'See report',
+    description: 'Light play wear, possibly missing headcover',
+  },
+  {
+    label: 'Project',
+    priceRange: 'See report',
+    description: 'Heavy wear, refinished, or restoration candidate',
+  },
+];
+
+const tierConfig = {
+  Excellent: {
+    color: '#2D5016',
+    bgColor: 'rgba(45, 80, 22, 0.06)',
+    borderColor: 'rgba(45, 80, 22, 0.2)',
+    dotColor: '#2D5016',
+    label: 'Excellent',
+  },
+  Good: {
+    color: '#1A1A2E',
+    bgColor: 'rgba(26, 26, 46, 0.04)',
+    borderColor: 'rgba(26, 26, 46, 0.15)',
+    dotColor: '#1A1A2E',
+    label: 'Good',
+  },
+  Project: {
+    color: '#6B7280',
+    bgColor: 'rgba(107, 114, 128, 0.05)',
+    borderColor: 'rgba(107, 114, 128, 0.2)',
+    dotColor: '#6B7280',
+    label: 'Project',
+  },
+};
+
+const confidenceBadge = {
+  HIGH: { label: 'High Confidence', color: '#2D5016', bg: 'rgba(45, 80, 22, 0.1)' },
+  MEDIUM: { label: 'Medium Confidence', color: '#92400E', bg: 'rgba(146, 64, 14, 0.08)' },
+  LOW: { label: 'Low Confidence', color: '#6B7280', bg: 'rgba(107, 114, 128, 0.08)' },
+}[dataConfidence] ?? { label: dataConfidence, color: '#6B7280', bg: 'rgba(107, 114, 128, 0.08)' };
+---
+
+<aside
+  class={`pricing-card ${sticky ? 'is-sticky' : ''}`}
+  aria-label={`Market pricing for ${modelName}`}
+>
+  <div class="card-header">
+    <div class="card-title-row">
+      <h3 class="card-title">Current Market Value</h3>
+      <span
+        class="confidence-badge"
+        style={`color: ${confidenceBadge.color}; background: ${confidenceBadge.bg};`}
+        title={`Data confidence: ${dataConfidence}`}
+      >
+        {confidenceBadge.label}
+      </span>
+    </div>
+    <p class="card-subtitle">Secondary market pricing, {lastUpdated}</p>
+  </div>
+
+  <div class="tiers">
+    {priceTiers.map(tier => {
+      const config = tierConfig[tier.label];
+      return (
+        <div
+          class="tier"
+          style={`background: ${config.bgColor}; border-color: ${config.borderColor};`}
+        >
+          <div class="tier-header">
+            <div class="tier-indicator" style={`background: ${config.dotColor};`}></div>
+            <span class="tier-label" style={`color: ${config.color};`}>{tier.label}</span>
+          </div>
+          <div class="tier-price" style={`color: ${config.color};`}>{tier.priceRange}</div>
+          {tier.description && (
+            <p class="tier-description">{tier.description}</p>
+          )}
+          {tier.note && (
+            <p class="tier-note">{tier.note}</p>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="card-footer">
+    <div class="footer-disclaimer">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="6.5" stroke="currentColor" stroke-width="1"/>
+        <path d="M7 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="7" cy="4" r="0.75" fill="currentColor"/>
+      </svg>
+      <span>Prices from eBay sold listings. Market values fluctuate.</span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .pricing-card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    width: 100%;
+  }
+
+  .pricing-card.is-sticky {
+    position: sticky;
+    top: 80px; /* below the 64px nav */
+  }
+
+  .card-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .confidence-badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-subtitle {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* Tiers */
+  .tiers {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tier {
+    padding: 0.875rem 1rem;
+    border: 1px solid;
+    border-radius: 6px;
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .tier-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tier-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tier-price {
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tier-description {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .tier-note {
+    font-size: 0.75rem;
+    color: #6B7280;
+    margin: 0.375rem 0 0;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .card-footer {
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid #F3F4F6;
+    background: #F9FAFB;
+  }
+
+  .footer-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: #6B7280;
+  }
+
+  .footer-disclaimer svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .footer-disclaimer span {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+</style>

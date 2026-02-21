@@ -1,0 +1,453 @@
+{
+  "1995-napa": {
+    "comparable": [],
+    "currentLineupComparison": "The 1995 Napa most closely aligns with the current Scotty Cameron Select Newport line in terms of blade geometry and intended stroke type. The Select line uses 303 stainless steel rather than teryllium and includes adjustable sole weights \u2014 features not present on the 1995 Napa. Current production Select Newport models retail at $400+. The 1995 Napa commands a collector premium above current production pricing due to historical significance and genuine rarity.",
+    "externalComparables": [
+      "1995 Scotty Cameron Sonoma",
+      "1995 Scotty Cameron Coronado",
+      "TeI3 Newport 2 (late 1990s)"
+    ]
+  },
+  "2000-pro-platinum-laguna-2": {
+    "comparable": [
+      "2001-pro-platinum-laguna-mid-slant",
+      "2002-pro-platinum-laguna-2-5",
+      "2002-studio-stainless-newport-2"
+    ],
+    "currentLineupComparison": "The Pro Platinum Laguna 2 most closely aligns with the current Scotty Cameron Select Newport line in terms of blade geometry and intended stroke type. Current Select models include adjustable sole weights and use updated milling technology not present in the Pro Platinum line, and retail new at approximately $400+. The Pro Platinum Laguna 2 offers similar traditional blade aesthetics at a significantly lower secondary market price point for buyers not concerned with collector value or latest-generation specifications."
+  },
+  "2001-pro-platinum-laguna-mid-slant": {
+    "comparable": [
+      "2000-pro-platinum-laguna-2",
+      "2002-pro-platinum-laguna-2-5",
+      "2002-newport-mid-slant"
+    ],
+    "currentLineupComparison": "Among current production Scotty Cameron models, the mid-slant neck configuration is available in the Select series. The current Select line uses 303 stainless steel with adjustable sole weights and updated milling technology, retailing new at approximately $400+. The 2001 Pro Platinum Laguna Mid-Slant offers mid-slant hosel geometry at a significantly lower secondary market price for buyers who do not require current-generation features or adjustability."
+  },
+  "2002-newport-mid-slant": {
+    "comparable": [
+      "2001-pro-platinum-laguna-mid-slant",
+      "2005-studio-style-newport-mid"
+    ],
+    "currentLineupComparison": "Among current Scotty Cameron production models, the mid-slant neck is available in the Select series. Current Select models use 303 stainless steel with adjustable sole weights, updated milling, and retail at approximately $400+. The 2002 Pro Platinum Newport Mid-Slant offers mid-slant geometry with the Newport head shape at a lower secondary market entry point for buyers not requiring current-generation adjustability or fit specifications.",
+    "externalComparables": [
+      "Standard Pro Platinum Newport 2"
+    ]
+  },
+  "2002-pro-platinum-laguna-2-5": {
+    "comparable": [
+      "2000-pro-platinum-laguna-2",
+      "2001-pro-platinum-laguna-mid-slant",
+      "2002-studio-stainless-newport-2"
+    ],
+    "currentLineupComparison": "The Pro Platinum Laguna 2.5 most closely aligns with the current Scotty Cameron Select Newport line in terms of blade geometry and intended stroke type. Current Select models include adjustable sole weights, updated milling, and retail new at approximately $400+. The Laguna 2.5 offers similar traditional blade aesthetics at a significantly lower secondary market price for buyers who do not require current-generation specifications."
+  },
+  "2002-studio-design-2": {
+    "comparable": [
+      "2002-studio-stainless-newport-2",
+      "2005-studio-style-newport-2",
+      "2002-pro-platinum-laguna-2-5"
+    ],
+    "currentLineupComparison": "The Studio Design 2's mid-mallet shape with a flow neck is most analogous to models in the current Scotty Cameron Phantom series, which occupies the mid-mallet to large-mallet segment in the current lineup. The Phantom series uses face-balanced configurations rather than the slight toe hang of the Studio Design 2. For players specifically seeking a toe-hang mid-mallet, current production options from Cameron are limited \u2014 the Studio Design 2 represents a historically available configuration that the current lineup has largely moved away from in favor of face-balanced mallet designs."
+  },
+  "2002-studio-stainless-newport-2": {
+    "comparable": [
+      "2005-studio-style-newport-2",
+      "2002-studio-design-2",
+      "2000-pro-platinum-laguna-2"
+    ],
+    "currentLineupComparison": "The Studio Stainless Newport 2's blade shape and plumber's neck configuration most closely aligns with the current Scotty Cameron Select Newport 2 and Select Newport 2.5 in the current lineup. Current Select models use 303 stainless steel with adjustable sole weights and updated milling technology, retailing new at approximately $400+. The Studio Stainless Newport 2 offers the established Newport 2 blade geometry at a lower secondary market price, but buyers should account for the heightened counterfeit risk when purchasing on the secondary market."
+  },
+  "2004-futura": {
+    "comparable": [
+      "2015-futura-x",
+      "2002-studio-design-2"
+    ],
+    "currentLineupComparison": "The 2004 Futura's face-balanced mallet design is most analogous to the current Scotty Cameron Phantom series, which is Cameron's modern face-balanced mallet line. The current Phantom series uses advanced multi-material construction, adjustable sole weights, and more refined milling technology than the original 2004 Futura. Current Phantom models retail new at approximately $400+. The original 2004 Futura offers historical significance as the founding model of Cameron's mallet line at a significantly lower secondary market price, but lacks the adjustability and updated materials of current production."
+  },
+  "2005-studio-style-newport-2": {
+    "comparable": [
+      "2002-studio-stainless-newport-2",
+      "2005-studio-style-newport-mid",
+      "2014-select-newport-2"
+    ],
+    "currentLineupComparison": "The 2005 Studio Style Newport 2 most directly corresponds to the current Scotty Cameron Select Newport 2 in terms of head shape and plumber's neck configuration. Current Select Newport 2 models use 303 stainless steel with adjustable sole weights, updated milling, and retail new at approximately $400+. The Studio Style Newport 2 offers the established Newport 2 blade geometry at a lower secondary market price point, but buyers must account for the elevated Newport 2 counterfeit risk when purchasing any Newport 2 on the secondary market."
+  },
+  "2005-studio-style-newport-mid": {
+    "comparable": [
+      "2005-studio-style-newport-2",
+      "2002-newport-mid-slant",
+      "2002-studio-design-2"
+    ],
+    "currentLineupComparison": "Among current Scotty Cameron production models, the Newport Mid's mid-mallet size between blade and full mallet is represented by select configurations in the current Phantom series, though the Phantom uses face-balanced geometry rather than the toe hang of the Newport Mid. Cameron's current Select series offers blade models and the Phantom series covers mallets; a direct equivalent to the Newport Mid's mid-mallet with toe hang is not currently in production. This makes the Studio Style Newport Mid a niche secondary market option for players specifically fitted for this size and balance type."
+  },
+  "2007-futura-5w": {
+    "comparable": [
+      "2004-futura",
+      "2015-futura-x"
+    ],
+    "currentLineupComparison": "Cameron's current face-balanced mallet offerings descend from the GoLo and Futura X lines rather than the original Futura 5W. Modern Phantom X and current Select mallets represent the evolved face-balanced platform. The 2007 Futura 5W is a historical design without a direct current equivalent. Players seeking a modern face-balanced Cameron mallet should evaluate current production models with a proper fitting rather than relying on a 15+ year-old design whose performance characteristics have been superseded."
+  },
+  "2008-detour-newport-2-5": {
+    "comparable": [],
+    "currentLineupComparison": "No current Cameron model uses the Detour hosel configuration. The Newport 2.5 head shape concept continues in evolved form through the current Select and Phantom lines, but with conventional neck configurations. The Detour Newport 2.5 is a design artifact with no direct successor. Buyers seeking a modern Newport 2.5-equivalent should evaluate current Select or Phantom models with a fitting rather than the 2008 Detour unless specifically drawn to the Detour's hosel geometry.",
+    "externalComparables": [
+      "2008\u20132012 Scotty Cameron Select Newport 2.5",
+      "Other Detour configurations (Detour Newport, Detour Newport 2)"
+    ]
+  },
+  "2009-circa-62-charcoal-mist-3": {
+    "comparable": [
+      "2009-circa-62-charcoal-mist-6"
+    ],
+    "currentLineupComparison": "No current Cameron production model uses carbon steel with the Charcoal Mist finish treatment. The Circa 62 line is discontinued and has no direct successor in the current catalog. Players seeking a vintage-aesthetic Cameron putter today would need to source a used Circa 62 or work with the Cameron Custom Shop for a bespoke finish. The Circa 62 No. 3's blade geometry is broadly similar to current Select Newport models in playing characteristics, but the materials and aesthetics are fundamentally different.",
+    "externalComparables": [
+      "Other Circa 62 head shapes (No. 1, No. 2, No. 5)",
+      "2009 Scotty Cameron Circa 62 (non-Charcoal Mist finishes)"
+    ]
+  },
+  "2009-circa-62-charcoal-mist-6": {
+    "comparable": [
+      "2009-circa-62-charcoal-mist-3"
+    ],
+    "currentLineupComparison": "No current Cameron production model uses carbon steel with the Charcoal Mist finish. The Circa 62 line is discontinued. See the No. 3 entry for full context on the Circa 62 series' position relative to Cameron's current lineup.",
+    "externalComparables": [
+      "Other Circa 62 head shapes (No. 1, No. 2, No. 5)"
+    ]
+  },
+  "2012-california-sonoma": {
+    "comparable": [
+      "2013-california-del-mar",
+      "1995-napa"
+    ],
+    "currentLineupComparison": "The California series is discontinued and has no direct current equivalent. Cameron's current mid-mallet options are found within the Phantom and Select lines at higher price points. The California Sonoma represents a historically available mid-tier price point that no longer exists in the current production lineup.",
+    "externalComparables": [
+      "2012 Scotty Cameron Select Newport (various head shapes)"
+    ]
+  },
+  "2013-california-del-mar": {
+    "comparable": [
+      "2012-california-sonoma",
+      "2014-select-newport-2",
+      "2013-select-golo"
+    ],
+    "currentLineupComparison": "The California series is discontinued. The Del Mar's Newport-influenced blade geometry lives on in current Select and Phantom blades, but at higher price points and with different finish treatments. The California Del Mar's secondary market value makes it one of the more accessible entry points into Cameron ownership for a player who wants a quality blade at a moderate budget."
+  },
+  "2013-select-golo": {
+    "comparable": [
+      "2015-golo-5",
+      "2007-futura-5w"
+    ],
+    "currentLineupComparison": "The GoLo family's design philosophy has evolved into Cameron's current face-balanced offerings. The Phantom X line and current Select mallets represent the continued development of face-balanced mallet design at Cameron. The Super Select GoLo is the current production descendant of the original GoLo concept. Players seeking a modern face-balanced Cameron mallet should evaluate current Phantom or Super Select GoLo models with a proper fitting, as the 2013 design has been significantly refined over the subsequent decade.",
+    "externalComparables": [
+      "2013\u20132016 Scotty Cameron Select GoLo S"
+    ]
+  },
+  "2014-select-newport-2": {
+    "comparable": [],
+    "currentLineupComparison": "The Newport 2 shape continues in the current Scotty Cameron Special Select and Super Select lines under the same name. Current models feature updated milling patterns, finish treatments, and weight technology but retain the same fundamental head geometry. Buyers seeking the Newport 2 shape at a lower price point than current retail ($429+) will find the 2014 Select Newport 2 a functional alternative at roughly 50--70% of new retail pricing.",
+    "externalComparables": [
+      "2012 Select Newport 2",
+      "2016 Select Newport 2",
+      "2018 Select Newport 2",
+      "Select Newport"
+    ]
+  },
+  "2015-futura-x": {
+    "comparable": [
+      "2015-golo-5"
+    ],
+    "currentLineupComparison": "The Futura line was succeeded by the Phantom X series in 2019. Current Phantom X models continue the multi-material mallet philosophy with updated designs, construction, and alignment features. Buyers seeking a high-MOI Cameron mallet at a lower price than current Phantom X retail ($429+) will find the Futura X at roughly 40--65% of new retail pricing. The Futura X offers the same core design philosophy -- multi-material, face-balanced, high-MOI -- at a significant discount.",
+    "externalComparables": [
+      "Futura 5CB, 5S, 5MB, 5W"
+    ]
+  },
+  "2015-golo-5": {
+    "comparable": [
+      "2015-futura-x"
+    ],
+    "currentLineupComparison": "The GoLo line was discontinued and eventually succeeded by the Phantom X series (2019+). The Phantom X models carry forward the rounded mallet, high-MOI design philosophy with updated multi-material construction. Buyers seeking the GoLo 5's rounded mallet profile at a lower price point than current Phantom X retail pricing ($429+) will find the GoLo 5 an affordable alternative at roughly 45--65% of new mallet retail pricing.",
+    "externalComparables": [
+      "GoLo 3",
+      "GoLo S5",
+      "GoLo 6, GoLo 7"
+    ]
+  },
+  "2018-select-fastback": {
+    "comparable": [
+      "2018-select-squareback",
+      "2019-select-fastback-2"
+    ],
+    "currentLineupComparison": "The Fastback shape evolved through the Fastback 2 (2019) and into subsequent Cameron mid-mallet designs in the Special Select and Super Select lines. Buyers seeking a compact Cameron mid-mallet at a lower price than current retail ($429+) will find the 2018 Fastback at roughly 50--70% of new retail pricing. The silver mist satin finish and Select-era styling remain visually appealing despite being superseded by newer models.",
+    "externalComparables": [
+      "2018 Select Newport 2"
+    ]
+  },
+  "2018-select-squareback": {
+    "comparable": [
+      "2018-select-fastback",
+      "2019-select-squareback-1-5"
+    ],
+    "currentLineupComparison": "The Squareback shape evolved through the Squareback 1.5 (2019) and into subsequent Cameron compact mallet designs. Buyers seeking an angular Cameron mid-mallet at a lower price than current retail ($429+) will find the 2018 Squareback at roughly 60--75% of new retail pricing. The squared-off rear geometry remains distinctive among Cameron models.",
+    "externalComparables": [
+      "2018 Select Newport 2"
+    ]
+  },
+  "2019-phantom-x-8-5": {
+    "comparable": [
+      "2015-futura-x",
+      "2015-golo-5"
+    ],
+    "currentLineupComparison": "The Phantom X line was refreshed in 2022 with updated models (5, 5.5, 7, 7.5, 11, 11.5, 12), but the 8.5 was not carried forward. Buyers seeking a high-MOI Cameron wingback mallet will not find a direct current equivalent. The closest current options are the Phantom X 11 or 12 series. The 2019 Phantom X 8.5 trades at roughly 40--55% of current Phantom X retail pricing ($429+), offering the same multi-material design philosophy at a significant discount, though the specific 8.5 head shape is no longer produced.",
+    "externalComparables": [
+      "Phantom X 8",
+      "Phantom X 5, 5.5, 7"
+    ]
+  },
+  "2019-select-fastback-2": {
+    "comparable": [
+      "2018-select-fastback",
+      "2019-select-squareback-1-5"
+    ],
+    "currentLineupComparison": "The Fastback shape continued to evolve into Cameron's Special Select and Super Select mid-mallet designs. The Fastback 2 was among the last putters under the \"Select\" name. Buyers seeking a compact Cameron mid-mallet at a lower price than current retail ($429+) will find the Fastback 2 at roughly 55--75% of new retail pricing. It remains a capable player's putter valued primarily for performance rather than collectibility.",
+    "externalComparables": [
+      "2019 Select Newport 2"
+    ]
+  },
+  "2019-select-squareback-1-5": {
+    "comparable": [
+      "2018-select-squareback",
+      "2019-select-fastback-2"
+    ],
+    "currentLineupComparison": "The Squareback shape was part of the final Select generation and evolved into Cameron's subsequent compact mallet designs. Buyers seeking an angular Cameron mid-mallet at a lower price than current retail ($429+) will find the Squareback 1.5 at roughly 60--70% of new retail pricing. It is valued primarily as a player's putter with consistent, predictable secondary market pricing.",
+    "externalComparables": [
+      "2019 Select Newport 2"
+    ]
+  },
+  "2020-special-select-newport-2-5": {
+    "comparable": [
+      "2020-special-select-newport-2",
+      "2020-special-select-newport"
+    ],
+    "currentLineupComparison": "The Super Select line (2023) replaced the Special Select and introduced the Newport 2.5 Plus as the successor to the 2.5 shape. The 2.5 Plus appears to be a different head design. Players specifically seeking the original 2.5 geometry will need to find it on the secondary market.",
+    "externalComparables": [
+      "2020 Special Select Squareback 2"
+    ]
+  },
+  "2020-special-select-newport-2": {
+    "comparable": [
+      "2020-special-select-newport",
+      "2020-special-select-newport-2-5",
+      "2021-champions-choice-newport-2"
+    ],
+    "currentLineupComparison": "The 2023 Super Select Newport 2 replaced this model. The Special Select remains popular on the secondary market and trades at a discount to newer models. Players who prefer the Special Select's specific aesthetics and feel continue to seek it out."
+  },
+  "2020-special-select-newport": {
+    "comparable": [
+      "2020-special-select-newport-2",
+      "2020-special-select-newport-2-5",
+      "2018-select-fastback"
+    ],
+    "currentLineupComparison": "The 2023 Super Select Newport replaced this model as Cameron's mainline blade offering. The Super Select features updated aesthetics and construction refinements. The Special Select remains popular among players who prefer its specific look and feel, and trades at a discount to newer Super Select models."
+  },
+  "2021-champions-choice-flowback-5-5": {
+    "comparable": [
+      "2021-phantom-x-5-5",
+      "2021-champions-choice-newport-2",
+      "2021-phantom-x-5"
+    ],
+    "currentLineupComparison": "The Champions Choice line has continued with subsequent releases (e.g., 2023 Champions Choice Newport 1.5 Plus). The 2021 Flowback 5.5 Buttonback was the inaugural mallet offering in the collection. No direct successor has been released with the same head shape."
+  },
+  "2021-champions-choice-newport-2": {
+    "comparable": [
+      "2020-special-select-newport-2",
+      "2021-champions-choice-flowback-5-5",
+      "2020-special-select-newport"
+    ],
+    "currentLineupComparison": "The Champions Choice line has continued with subsequent releases (e.g., 2023 Champions Choice Newport 1.5 Plus). The 2021 Newport 2 Buttonback was the inaugural blade offering. No subsequent Champions Choice release has used the exact Newport 2 head shape with Buttonback construction, preserving the 2021 model's unique position. The Newport 2 Plus (2+) is a separate, later model with different characteristics."
+  },
+  "2021-phantom-x-5-5": {
+    "comparable": [
+      "2021-phantom-x-5",
+      "2021-champions-choice-flowback-5-5",
+      "2020-special-select-newport-2-5"
+    ],
+    "currentLineupComparison": "The 2022 Phantom X 5.5 refresh and later models are the successors. The 2021/2022 versions trade in the same price range on the secondary market. The 2024 Phantom 5.5 (note: dropped the \"X\") is a newer, distinct model."
+  },
+  "2021-phantom-x-5": {
+    "comparable": [
+      "2021-phantom-x-5-5",
+      "2020-special-select-newport-2-5",
+      "2019-phantom-x-8-5"
+    ],
+    "currentLineupComparison": "The 2022 Phantom X 5 refresh and the 2024 Phantom X5 are the successors. The 2021 version trades at a modest discount to these newer models. Players who prefer the original aesthetics can find value on the secondary market."
+  },
+  "2022-monoblok-6-5": {
+    "comparable": [
+      "2022-monoblok-6",
+      "2022-phantom-x-7"
+    ],
+    "currentLineupComparison": "There is no direct successor to the Monoblok 6.5. The Monoblok line was not continued beyond 2022. The 2024 Phantom (no \"X\") line uses multi-material construction, making the Monoblok's single-material 303 stainless steel concept unique in Cameron's recent history. Buyers seeking this construction must purchase on the secondary market. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. Data confidence is LOW-MEDIUM (10 qualifying listings). 7 of 10 sold listings used \"Best Offer accepted\" format -- listed prices are asking prices, not confirmed transaction prices. Actual market values may be 10-20% lower than the ranges shown. Production status (standard retail vs. limited release) is unresolved across source files; secondary market behavior favors the limited release interpretation.*",
+    "externalComparables": [
+      "Scotty Cameron Special Select series"
+    ]
+  },
+  "2022-monoblok-6": {
+    "comparable": [
+      "2022-monoblok-6-5",
+      "2022-phantom-x-7"
+    ],
+    "currentLineupComparison": "There is no direct successor to the Monoblok line. The 2024 Phantom (no \"X\") line continued the multi-material mallet approach. The Monoblok's single-material 303 stainless steel mallet concept was a one-time offering. Buyers seeking this specific construction philosophy must purchase on the secondary market. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. Data confidence is LOW-MEDIUM (7 qualifying listings). Nearly all sales are brand-new/unused condition -- genuine used-condition pricing data is essentially unknown. Production status (standard retail vs. limited release) is unresolved across source files; secondary market behavior favors the limited release interpretation.*",
+    "externalComparables": [
+      "Scotty Cameron Special Select series"
+    ]
+  },
+  "2022-phantom-x-11-5": {
+    "comparable": [
+      "2022-phantom-x-9-5",
+      "2022-phantom-x-7"
+    ],
+    "currentLineupComparison": "The 2024/2025 Scotty Cameron Phantom 11.5 (no \"X\") is the direct successor. It trades at $320-$370 pre-owned and features updated aesthetics and construction details. The 2024 model's higher secondary market price reflects its newer production date and current-generation status. The 2022 Phantom X 11.5 offers a similar performance profile at a $40-$170 discount. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. Condition grades are approximate and based on listing descriptions and photos. \"Best Offer accepted\" listings show asking prices, not confirmed transaction amounts.*",
+    "externalComparables": [
+      "2021 Phantom X 11.5"
+    ]
+  },
+  "2022-phantom-x-5s": {
+    "comparable": [
+      "2022-phantom-x-7-5",
+      "2021-phantom-x-5-5"
+    ],
+    "currentLineupComparison": "The 2024 Scotty Cameron Phantom X 5s (updated naming) is the direct successor, trading at $350-$430 pre-owned. The 2024 model offers updated aesthetics and current-generation status at a $60-$140 premium over the 2022 version. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. quickshipgolf pricing and independent seller pricing are separated throughout due to quickshipgolf's dominant market share. Condition grades are approximate and based on listing descriptions and photos.*"
+  },
+  "2022-phantom-x-7-5": {
+    "comparable": [
+      "2022-phantom-x-7",
+      "2022-phantom-x-5s",
+      "2022-phantom-x-9-5"
+    ],
+    "currentLineupComparison": "The 2024 Scotty Cameron Phantom 7.5 (no \"X\") is the direct successor. The nextroundgolf listing of a 2024 model at $389.29 (excluded from this analysis) provides context: the 2024 version trades at a meaningful premium. The 2022 Phantom X 7.5 offers a similar mid-mallet profile at a significant discount to its current-generation successor. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. 17 of 18 qualifying sales came from two high-volume resellers (quickshipgolf and globalgolf); independent seller market dynamics are largely unobserved. globalgolf condition grades are that seller's proprietary system.*"
+  },
+  "2022-phantom-x-7": {
+    "comparable": [
+      "2022-phantom-x-7-5",
+      "2022-phantom-x-5s",
+      "2022-phantom-x-9-5"
+    ],
+    "currentLineupComparison": "The 2024 Scotty Cameron Phantom 7 (no \"X\") is the successor. 2024 Phantom models trade at $300-$380, establishing a ceiling on the 2022 Phantom X 7's value. The 2022 version offers a similar mid-mallet profile at a meaningful discount. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. quickshipgolf pricing and independent seller pricing are separated throughout due to quickshipgolf's 37% market share (19 of 52 sales). globalgolf condition grades (\"Value\" and \"Very Good\") are that seller's proprietary grading system. Condition grades from other sellers are approximate.*",
+    "externalComparables": [
+      "2019 Phantom X 7"
+    ]
+  },
+  "2022-phantom-x-9-5": {
+    "comparable": [
+      "2022-phantom-x-11-5",
+      "2022-phantom-x-7",
+      "2022-monoblok-6"
+    ],
+    "currentLineupComparison": "The 2024/2025 Scotty Cameron Phantom 9.5 (no \"X\") is the direct successor. The 2024 model has updated aesthetics and trades at $320-$370 pre-owned. The 2022 Phantom X 9.5 offers a similar performance profile at a $40-$130 discount. The Triple Black variant, however, can exceed the 2024 successor's pricing due to its limited-edition collector appeal. --- *All pricing data sourced from eBay sold/completed listings, accessed February 20, 2026. Standard model and Triple Black Limited Edition pricing are separated throughout. quickshipgolf accounts for approximately half of standard-model sales. \"Best Offer accepted\" listings show asking prices, not confirmed transaction amounts.*"
+  },
+  "2023-champions-choice-newport-1-5-plus": {
+    "comparable": [
+      "2021-champions-choice-newport-2",
+      "2023-hxxiii-newport-1-5",
+      "2023-super-select-newport"
+    ],
+    "currentLineupComparison": "The Champions Choice Newport 1.5 Plus Buttonback offers the same fundamental 303 stainless steel blade construction as the standard Super Select Newport but with the Buttonback weight system, premium finishing, and the less common 1.5 Plus head shape. The closest current-production model for gameplay purposes is the Super Select Newport, at roughly half the secondary market price."
+  },
+  "2023-hxxiii-newport-1-5": {
+    "comparable": [
+      "2023-super-select-newport",
+      "2023-champions-choice-newport-1-5-plus"
+    ],
+    "currentLineupComparison": "The HXXIII Newport 1.5 shares its fundamental blade geometry with the standard Super Select Newport, but with premium finish treatment, HXXIII-specific cosmetics, and a production volume that is a small fraction of the standard retail model. The 2023 Super Select Newport is the closest current-production equivalent for players who want the Newport blade experience without the collector premium."
+  },
+  "2023-my-girl": {
+    "comparable": [],
+    "currentLineupComparison": "The My Girl shares fundamental construction (303 stainless steel, milled face, plumber's neck) with the standard Super Select Newport ($449 MSRP), but its value is driven entirely by extreme scarcity and collector demand rather than any functional difference in putting performance.",
+    "externalComparables": [
+      "2025 My Girl (\"Pink & Pearls\")",
+      "2019 My Girl"
+    ]
+  },
+  "2023-super-select-newport": {
+    "comparable": [
+      "2023-hxxiii-newport-1-5"
+    ],
+    "currentLineupComparison": "The Super Select Newport is the current-production standard blade in Cameron's lineup. It shares 303 stainless steel construction and the milled face technology with the rest of the Super Select line. For players wanting more forgiveness while keeping the blade aesthetic, the Super Select Squareback 2 offers a squared-back mid-mallet at the same $449 MSRP with similar secondary market pricing.",
+    "externalComparables": [
+      "2020--2022 Special Select Newport"
+    ]
+  },
+  "2023-super-select-squareback-2": {
+    "comparable": [
+      "2023-super-select-newport",
+      "2024-phantom-5-5"
+    ],
+    "currentLineupComparison": "The Squareback 2 is the only mid-mallet in the single-material Super Select line. For players wanting multi-material mallet technology, the 2024 Phantom 5.5 offers a similar compact footprint with aluminum-steel construction. For those wanting all-stainless feel with the squared-back alignment, the Squareback 2 remains the sole option in Cameron's current lineup.",
+    "externalComparables": [
+      "2020--2022 Special Select Squareback"
+    ]
+  },
+  "2024-phantom-11-5": {
+    "comparable": [
+      "2024-phantom-9-5",
+      "2024-phantom-11-long",
+      "2022-phantom-x-11-5"
+    ],
+    "currentLineupComparison": "The Phantom 11.5 is the face-balanced blade-mallet in the 2024 Phantom line. Its double-wing head shape is distinct from the traditional mallet profiles in the 5, 7, and 9 families. For players wanting a face-balanced setup in a traditional mallet shape, the Phantom 9 with its plumber's neck offers slight toe hang in a full-size mallet. For the same head shape at an extended length, the Phantom 11 Long is the companion model."
+  },
+  "2024-phantom-11-long": {
+    "comparable": [
+      "2024-phantom-11-5",
+      "2024-phantom-9"
+    ],
+    "currentLineupComparison": "The Phantom 11 Long is the only extended-length model in the 2024 Phantom line. It shares the Phantom 11 head shape with the standard Phantom 11 and 11.5 but adds the 38\" shaft for players needing a longer conventional putter. For players wanting the Phantom 11 geometry at standard length, the Phantom 11 and 11.5 offer the same head in 34\"--35\" configurations with different shaft setups.",
+    "externalComparables": [
+      "2022 Phantom X 11 Long"
+    ]
+  },
+  "2024-phantom-5-5": {
+    "comparable": [
+      "2023-super-select-squareback-2"
+    ],
+    "currentLineupComparison": "The Phantom 5.5 is the most compact model in the 2024 Phantom line. For players wanting more stability and alignment, the Phantom 7.5 and 9.5 offer progressively larger mallet formats with similar near face-balanced properties. For players wanting the blade feel of single-material stainless, the Super Select Squareback 2 is the closest alternative.",
+    "externalComparables": [
+      "2022 Phantom X 5.5"
+    ]
+  },
+  "2024-phantom-7-5": {
+    "comparable": [
+      "2024-phantom-7",
+      "2024-phantom-5-5",
+      "2024-phantom-9-5",
+      "2022-phantom-x-7-5"
+    ],
+    "currentLineupComparison": "The Phantom 7.5 is the mid-size slant-neck mallet in the 2024 Phantom line. For players wanting the same mid-size head with a plumber's neck, the Phantom 7 is the companion model. For a step up in stability, the Phantom 9.5 offers the same slant-neck concept in a larger format."
+  },
+  "2024-phantom-7": {
+    "comparable": [
+      "2024-phantom-7-5",
+      "2024-phantom-5-5",
+      "2024-phantom-9"
+    ],
+    "currentLineupComparison": "The Phantom 7 is the mid-size plumber's neck mallet in the 2024 Phantom line. It provides a middle-ground option between the compact 5 series and the large 9 series. For players wanting the same head shape with a different hosel, the Phantom 7.5 offers the slant neck alternative."
+  },
+  "2024-phantom-9-5": {
+    "comparable": [
+      "2024-phantom-9",
+      "2024-phantom-7-5",
+      "2024-phantom-11-5",
+      "2022-phantom-x-9-5"
+    ],
+    "currentLineupComparison": "The Phantom 9.5 is the full-size slant-neck mallet in the 2024 Phantom line. For players wanting the same full-size head with a plumber's neck (less toe hang), the Phantom 9 is the companion model. For a step down in size, the Phantom 7.5 offers the same slant-neck concept in a mid-size format."
+  },
+  "2024-phantom-9": {
+    "comparable": [
+      "2024-phantom-9-5",
+      "2024-phantom-7",
+      "2024-phantom-11-5",
+      "2022-phantom-x-9-5"
+    ],
+    "currentLineupComparison": "The Phantom 9 is the full-size plumber's neck mallet in the 2024 Phantom line. It is the largest arc-compatible mallet Cameron offers in the standard Phantom lineup. For players wanting the same head shape with a slant neck (more toe hang), the Phantom 9.5 is the companion model. For a step down in size, the Phantom 7 offers the same plumber's neck concept in a mid-size format."
+  }
+}

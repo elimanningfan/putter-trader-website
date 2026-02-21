@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionLayout from '../../../layouts/CollectionLayout.astro';
+import PutterCard from '../../../components/PutterCard.astro';
+import collectionsData from '../../../data/collections.json';
+
+export async function getStaticPaths() {
+  const allPutters = await getCollection('putters');
+  const putterMap = Object.fromEntries(
+    allPutters.map(p => [p.id.replace(/\.md$/, ''), p])
+  );
+
+  return collectionsData.families.map(family => ({
+    params: { slug: family.slug },
+    props: {
+      family,
+      putters: family.members
+        .map(slug => putterMap[slug])
+        .filter(Boolean),
+    },
+  }));
+}
+
+const { family, putters } = Astro.props;
+
+const seoTitle = `Scotty Cameron ${family.name} Putters: Value & Guide | Putter Trader`;
+const description = `All ${putters.length} Scotty Cameron ${family.name} putter${putters.length === 1 ? '' : 's'} — current market values, specifications, and authentication guides.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Collections', href: '/collections/' },
+  { label: 'By Family', href: '/collections/family/' },
+  { label: family.name },
+];
+---
+
+<CollectionLayout
+  title={seoTitle}
+  displayTitle={family.name}
+  description={description}
+  collectionType="family"
+  breadcrumbs={breadcrumbs}
+  itemCount={putters.length}
+  years={family.years}
+>
+  {putters.map(putter => (
+    <PutterCard
+      title={putter.data.title}
+      slug={putter.id.replace(/\.md$/, '')}
+      year={putter.data.year}
+      priceRange={putter.data.priceRange}
+      type={putter.data.type}
+      family={putter.data.family}
+      era={putter.data.era}
+      dataConfidence={putter.data.dataConfidence}
+    />
+  ))}
+</CollectionLayout>

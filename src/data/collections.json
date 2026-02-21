@@ -1,0 +1,389 @@
+{
+  "eras": [
+    {
+      "name": "Vintage Classics (1995\u20132002)",
+      "slug": "vintage-classics-1995-2002",
+      "urlPath": "/collections/era/vintage-classics-1995-2002/",
+      "type": "era",
+      "years": "1995\u20132002",
+      "description": "The founding era of Scotty Cameron for Titleist. Teryllium and stainless blades from the original Classics, Pro Platinum, and Studio lines established the design language still recognizable today.",
+      "members": [
+        "1995-napa",
+        "2000-pro-platinum-laguna-2",
+        "2001-pro-platinum-laguna-mid-slant",
+        "2002-pro-platinum-laguna-2-5",
+        "2002-newport-mid-slant",
+        "2002-studio-design-2",
+        "2002-studio-stainless-newport-2"
+      ],
+      "count": 7
+    },
+    {
+      "name": "Studio Innovation (2004\u20132009)",
+      "slug": "studio-innovation-2004-2009",
+      "urlPath": "/collections/era/studio-innovation-2004-2009/",
+      "type": "era",
+      "years": "2004\u20132009",
+      "description": "Cameron's experimental decade. The original Futura mallet, Detour hosel geometry, Studio Style interchangeable weights, and the Circa 62 Charcoal Mist finish all debuted in this era.",
+      "members": [
+        "2004-futura",
+        "2005-studio-style-newport-2",
+        "2005-studio-style-newport-mid",
+        "2007-futura-5w",
+        "2008-detour-newport-2-5",
+        "2009-circa-62-charcoal-mist-3",
+        "2009-circa-62-charcoal-mist-6"
+      ],
+      "count": 7
+    },
+    {
+      "name": "California & Select (2012\u20132015)",
+      "slug": "california-select-2012-2015",
+      "urlPath": "/collections/era/california-select-2012-2015/",
+      "type": "era",
+      "years": "2012\u20132015",
+      "description": "The California and Select lines brought adjustable sole weights into the mainstream Cameron lineup. GoLo mallets and the Futura X expanded the mallet offering alongside refined blades.",
+      "members": [
+        "2012-california-sonoma",
+        "2013-california-del-mar",
+        "2013-select-golo",
+        "2014-select-newport-2",
+        "2015-futura-x",
+        "2015-golo-5"
+      ],
+      "count": 6
+    },
+    {
+      "name": "Select & Phantom X (2018\u20132019)",
+      "slug": "select-phantom-2018-2019",
+      "urlPath": "/collections/era/select-phantom-2018-2019/",
+      "type": "era",
+      "years": "2018\u20132019",
+      "description": "The Select line matured with Fastback and Squareback geometries, while the first Phantom X mallets introduced face-balanced multi-material construction to the mainstream lineup.",
+      "members": [
+        "2018-select-fastback",
+        "2018-select-squareback",
+        "2019-phantom-x-8-5",
+        "2019-select-fastback-2",
+        "2019-select-squareback-1-5"
+      ],
+      "count": 5
+    },
+    {
+      "name": "Modern Era (2020\u20132024)",
+      "slug": "modern-era-2020-2024",
+      "urlPath": "/collections/era/modern-era-2020-2024/",
+      "type": "era",
+      "years": "2020\u20132024",
+      "description": "Special Select, Champions Choice, Phantom X, Monoblok, Super Select, and the 2024 Phantom line define Cameron's current premium tier. Multi-material construction and deep milling are standard.",
+      "members": [
+        "2020-special-select-newport",
+        "2020-special-select-newport-2",
+        "2020-special-select-newport-2-5",
+        "2021-champions-choice-flowback-5-5",
+        "2021-champions-choice-newport-2",
+        "2021-phantom-x-5",
+        "2021-phantom-x-5-5",
+        "2022-monoblok-6",
+        "2022-monoblok-6-5",
+        "2022-phantom-x-11-5",
+        "2022-phantom-x-5s",
+        "2022-phantom-x-7",
+        "2022-phantom-x-7-5",
+        "2022-phantom-x-9-5",
+        "2023-champions-choice-newport-1-5-plus",
+        "2023-hxxiii-newport-1-5",
+        "2023-my-girl",
+        "2023-super-select-newport",
+        "2023-super-select-squareback-2",
+        "2024-phantom-5-5",
+        "2024-phantom-7",
+        "2024-phantom-7-5",
+        "2024-phantom-9",
+        "2024-phantom-9-5",
+        "2024-phantom-11-5",
+        "2024-phantom-11-long"
+      ],
+      "count": 26
+    }
+  ],
+  "families": [
+    {
+      "name": "Newport",
+      "slug": "newport",
+      "urlPath": "/collections/family/newport/",
+      "type": "family",
+      "description": "The Newport blade \u2014 Scotty Cameron's foundational head shape and one of the most imitated designs in golf.",
+      "members": [
+        "2002-newport-mid-slant",
+        "2020-special-select-newport",
+        "2023-super-select-newport"
+      ],
+      "count": 3
+    },
+    {
+      "name": "Newport 2",
+      "slug": "newport-2",
+      "urlPath": "/collections/family/newport-2/",
+      "type": "family",
+      "description": "The wide-body Newport 2 is Cameron's most commercially successful shape and the most counterfeited putter in the world.",
+      "members": [
+        "2000-pro-platinum-laguna-2",
+        "2002-pro-platinum-laguna-2-5",
+        "2002-studio-stainless-newport-2",
+        "2005-studio-style-newport-2",
+        "2014-select-newport-2",
+        "2020-special-select-newport-2",
+        "2020-special-select-newport-2-5",
+        "2021-champions-choice-newport-2",
+        "2023-champions-choice-newport-1-5-plus",
+        "2023-hxxiii-newport-1-5"
+      ],
+      "count": 10
+    },
+    {
+      "name": "Laguna",
+      "slug": "laguna",
+      "urlPath": "/collections/family/laguna/",
+      "type": "family",
+      "description": "The Pro Platinum Laguna line \u2014 a California-named blade series from Cameron's early Titleist era.",
+      "members": [
+        "2000-pro-platinum-laguna-2",
+        "2001-pro-platinum-laguna-mid-slant",
+        "2002-pro-platinum-laguna-2-5"
+      ],
+      "count": 3
+    },
+    {
+      "name": "Futura",
+      "slug": "futura",
+      "urlPath": "/collections/family/futura/",
+      "type": "family",
+      "description": "Cameron's mallet innovation line \u2014 from the original 2004 'Patent Pending' face-balanced mallet through the Futura 5W and Futura X.",
+      "members": [
+        "2004-futura",
+        "2007-futura-5w",
+        "2015-futura-x"
+      ],
+      "count": 3
+    },
+    {
+      "name": "Phantom / Phantom X",
+      "slug": "phantom",
+      "urlPath": "/collections/family/phantom/",
+      "type": "family",
+      "description": "Cameron's multi-material mallet line \u2014 from the first Phantom X in 2019 through the refined 2024 Phantom generation.",
+      "members": [
+        "2019-phantom-x-8-5",
+        "2021-phantom-x-5",
+        "2021-phantom-x-5-5",
+        "2022-phantom-x-11-5",
+        "2022-phantom-x-5s",
+        "2022-phantom-x-7",
+        "2022-phantom-x-7-5",
+        "2022-phantom-x-9-5",
+        "2024-phantom-5-5",
+        "2024-phantom-7",
+        "2024-phantom-7-5",
+        "2024-phantom-9",
+        "2024-phantom-9-5",
+        "2024-phantom-11-5",
+        "2024-phantom-11-long"
+      ],
+      "count": 15
+    },
+    {
+      "name": "Select",
+      "slug": "select",
+      "urlPath": "/collections/family/select/",
+      "type": "family",
+      "description": "The Select line defined the mid-2010s Cameron era \u2014 adjustable weights, refined milling, and the Fastback/Squareback shapes.",
+      "members": [
+        "2013-select-golo",
+        "2014-select-newport-2",
+        "2018-select-fastback",
+        "2018-select-squareback",
+        "2019-select-fastback-2",
+        "2019-select-squareback-1-5"
+      ],
+      "count": 6
+    },
+    {
+      "name": "Special Select",
+      "slug": "special-select",
+      "urlPath": "/collections/family/special-select/",
+      "type": "family",
+      "description": "The Special Select line brought premium finishes and updated construction to Cameron's core Newport shapes for 2020.",
+      "members": [
+        "2020-special-select-newport",
+        "2020-special-select-newport-2",
+        "2020-special-select-newport-2-5"
+      ],
+      "count": 3
+    },
+    {
+      "name": "Super Select",
+      "slug": "super-select",
+      "urlPath": "/collections/family/super-select/",
+      "type": "family",
+      "description": "The 2023 Super Select line updated Cameron's blade lineup with refined sole weighting and updated cosmetics.",
+      "members": [
+        "2023-super-select-newport",
+        "2023-super-select-squareback-2"
+      ],
+      "count": 2
+    },
+    {
+      "name": "Champions Choice",
+      "slug": "champions-choice",
+      "urlPath": "/collections/family/champions-choice/",
+      "type": "family",
+      "description": "Tour-inspired limited releases built to specs requested by Cameron's champion clients.",
+      "members": [
+        "2021-champions-choice-flowback-5-5",
+        "2021-champions-choice-newport-2",
+        "2023-champions-choice-newport-1-5-plus"
+      ],
+      "count": 3
+    },
+    {
+      "name": "GoLo",
+      "slug": "golo",
+      "urlPath": "/collections/family/golo/",
+      "type": "family",
+      "description": "Cameron's face-balanced mid-mallet/mallet series designed for straight-back straight-through putting strokes.",
+      "members": [
+        "2013-select-golo",
+        "2015-golo-5"
+      ],
+      "count": 2
+    },
+    {
+      "name": "California",
+      "slug": "california",
+      "urlPath": "/collections/family/california/",
+      "type": "family",
+      "description": "The California series reimagined classic Cameron head shapes with a warm, California-themed aesthetic and updated milling.",
+      "members": [
+        "2012-california-sonoma",
+        "2013-california-del-mar"
+      ],
+      "count": 2
+    },
+    {
+      "name": "Circa 62",
+      "slug": "circa-62",
+      "urlPath": "/collections/family/circa-62/",
+      "type": "family",
+      "description": "The Circa 62 Charcoal Mist line paid homage to 1960s-era putter design with a distinctive dark matte finish.",
+      "members": [
+        "2009-circa-62-charcoal-mist-3",
+        "2009-circa-62-charcoal-mist-6"
+      ],
+      "count": 2
+    },
+    {
+      "name": "Monoblok",
+      "slug": "monoblok",
+      "urlPath": "/collections/family/monoblok/",
+      "type": "family",
+      "description": "Milled from a single block of 303 stainless steel, the Monoblok 6 and 6.5 are among Cameron's most precisely machined production putters.",
+      "members": [
+        "2022-monoblok-6",
+        "2022-monoblok-6-5"
+      ],
+      "count": 2
+    }
+  ],
+  "types": [
+    {
+      "name": "Blade",
+      "slug": "blade",
+      "urlPath": "/collections/type/blade/",
+      "type": "putter-type",
+      "description": "Traditional heel-shafted blades with compact head profiles. Suited for arc strokes; prized for feedback and feel.",
+      "members": [
+        "1995-napa",
+        "2000-pro-platinum-laguna-2",
+        "2001-pro-platinum-laguna-mid-slant",
+        "2002-newport-mid-slant",
+        "2002-pro-platinum-laguna-2-5",
+        "2002-studio-design-2",
+        "2002-studio-stainless-newport-2",
+        "2005-studio-style-newport-2",
+        "2005-studio-style-newport-mid",
+        "2008-detour-newport-2-5",
+        "2014-select-newport-2",
+        "2018-select-fastback",
+        "2019-select-fastback-2",
+        "2020-special-select-newport",
+        "2020-special-select-newport-2",
+        "2020-special-select-newport-2-5",
+        "2021-champions-choice-newport-2",
+        "2021-phantom-x-5",
+        "2022-phantom-x-5s",
+        "2023-champions-choice-newport-1-5-plus",
+        "2023-hxxiii-newport-1-5",
+        "2023-my-girl",
+        "2023-super-select-newport",
+        "2024-phantom-5-5"
+      ],
+      "count": 24
+    },
+    {
+      "name": "Mid-Mallet",
+      "slug": "mid-mallet",
+      "urlPath": "/collections/type/mid-mallet/",
+      "type": "putter-type",
+      "description": "Larger than a blade but smaller than a full mallet. Balances forgiveness with a traditional address look.",
+      "members": [
+        "2013-select-golo",
+        "2015-golo-5",
+        "2018-select-squareback",
+        "2019-select-squareback-1-5",
+        "2021-champions-choice-flowback-5-5",
+        "2021-phantom-x-5-5",
+        "2022-monoblok-6",
+        "2022-monoblok-6-5",
+        "2022-phantom-x-7",
+        "2022-phantom-x-7-5",
+        "2023-super-select-squareback-2",
+        "2024-phantom-7",
+        "2024-phantom-7-5"
+      ],
+      "count": 13
+    },
+    {
+      "name": "Mallet",
+      "slug": "mallet",
+      "urlPath": "/collections/type/mallet/",
+      "type": "putter-type",
+      "description": "Full-mallet head profiles with extended alignment features. Typically face-balanced or near face-balanced, suited for straight strokes.",
+      "members": [
+        "2004-futura",
+        "2007-futura-5w",
+        "2009-circa-62-charcoal-mist-3",
+        "2009-circa-62-charcoal-mist-6",
+        "2012-california-sonoma",
+        "2013-california-del-mar",
+        "2015-futura-x",
+        "2019-phantom-x-8-5",
+        "2022-phantom-x-9-5",
+        "2022-phantom-x-11-5",
+        "2024-phantom-9",
+        "2024-phantom-9-5",
+        "2024-phantom-11-5",
+        "2024-phantom-11-long"
+      ],
+      "count": 14
+    }
+  ],
+  "meta": {
+    "totalPutters": 51,
+    "totalEras": 5,
+    "totalFamilies": 13,
+    "totalTypes": 3,
+    "generatedAt": "2026-02-21",
+    "urlNote": "Collection URLs use singular form: /collections/era/, /collections/family/, /collections/type/"
+  }
+}

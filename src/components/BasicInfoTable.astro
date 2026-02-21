@@ -1,0 +1,126 @@
+---
+export interface Props {
+  year: number;
+  modelFamily: string;
+  originalRetailPrice?: string;
+  type: string;
+  productionStatus: string;
+  era?: string;
+}
+
+const {
+  year,
+  modelFamily,
+  originalRetailPrice,
+  type,
+  productionStatus,
+  era,
+} = Astro.props;
+
+// Format type for display
+const typeDisplay = type
+  .split('-')
+  .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
+  .join('-');
+
+const rows = [
+  { label: 'Year Introduced', value: String(year) },
+  { label: 'Model Family', value: modelFamily },
+  { label: 'Type', value: typeDisplay },
+  { label: 'Production Status', value: productionStatus },
+  ...(originalRetailPrice ? [{ label: 'Original Retail Price', value: originalRetailPrice }] : []),
+  ...(era ? [{ label: 'Era', value: era }] : []),
+];
+---
+
+<div class="basic-info-wrapper">
+  <h2 class="section-title">Basic Information</h2>
+
+  <table class="basic-info-table" role="table">
+    <caption class="sr-only">Basic information about this putter model</caption>
+    <tbody>
+      {rows.map((row, index) => (
+        <tr class={index % 2 === 0 ? 'even' : 'odd'}>
+          <td class="row-label">{row.label}</td>
+          <td class="row-value">{row.value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .basic-info-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0 0 1.25rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #E5E7EB;
+    letter-spacing: -0.01em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .basic-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.9375rem;
+  }
+
+  tbody tr.even {
+    background-color: #fff;
+  }
+
+  tbody tr.odd {
+    background-color: #F9FAFB;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .row-label {
+    width: 40%;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    vertical-align: middle;
+    border-right: 1px solid #F3F4F6;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .row-label { white-space: normal; }
+  }
+
+  .row-value {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    color: #1A1A2E;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+</style>

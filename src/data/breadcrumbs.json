@@ -1,0 +1,532 @@
+{
+  "/": {
+    "path": "/",
+    "crumbs": [
+      {
+        "label": "Home"
+      }
+    ]
+  },
+  "/putters/": {
+    "path": "/putters/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "All Putters"
+      }
+    ]
+  },
+  "/about/": {
+    "path": "/about/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About"
+      }
+    ]
+  },
+  "/collections/": {
+    "path": "/collections/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections"
+      }
+    ]
+  },
+  "/collections/era/": {
+    "path": "/collections/era/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era"
+      }
+    ]
+  },
+  "/collections/family/": {
+    "path": "/collections/family/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family"
+      }
+    ]
+  },
+  "/collections/type/": {
+    "path": "/collections/type/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Type"
+      }
+    ]
+  },
+  "_template_putter": {
+    "path": "/putters/[slug]/",
+    "note": "Astro generates this dynamically from frontmatter. Use entry.data.title for label.",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Putters",
+        "href": "/putters/"
+      },
+      {
+        "label": "[title]",
+        "dynamic": true
+      }
+    ]
+  },
+  "/collections/era/vintage-classics-1995-2002/": {
+    "path": "/collections/era/vintage-classics-1995-2002/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era",
+        "href": "/collections/era/"
+      },
+      {
+        "label": "Vintage Classics (1995\u20132002)"
+      }
+    ]
+  },
+  "/collections/era/studio-innovation-2004-2009/": {
+    "path": "/collections/era/studio-innovation-2004-2009/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era",
+        "href": "/collections/era/"
+      },
+      {
+        "label": "Studio Innovation (2004\u20132009)"
+      }
+    ]
+  },
+  "/collections/era/california-select-2012-2015/": {
+    "path": "/collections/era/california-select-2012-2015/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era",
+        "href": "/collections/era/"
+      },
+      {
+        "label": "California & Select (2012\u20132015)"
+      }
+    ]
+  },
+  "/collections/era/select-phantom-2018-2019/": {
+    "path": "/collections/era/select-phantom-2018-2019/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era",
+        "href": "/collections/era/"
+      },
+      {
+        "label": "Select & Phantom X (2018\u20132019)"
+      }
+    ]
+  },
+  "/collections/era/modern-era-2020-2024/": {
+    "path": "/collections/era/modern-era-2020-2024/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Era",
+        "href": "/collections/era/"
+      },
+      {
+        "label": "Modern Era (2020\u20132024)"
+      }
+    ]
+  },
+  "/collections/family/newport/": {
+    "path": "/collections/family/newport/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Newport"
+      }
+    ]
+  },
+  "/collections/family/newport-2/": {
+    "path": "/collections/family/newport-2/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Newport 2"
+      }
+    ]
+  },
+  "/collections/family/laguna/": {
+    "path": "/collections/family/laguna/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Laguna"
+      }
+    ]
+  },
+  "/collections/family/futura/": {
+    "path": "/collections/family/futura/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Futura"
+      }
+    ]
+  },
+  "/collections/family/phantom/": {
+    "path": "/collections/family/phantom/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Phantom / Phantom X"
+      }
+    ]
+  },
+  "/collections/family/select/": {
+    "path": "/collections/family/select/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Select"
+      }
+    ]
+  },
+  "/collections/family/special-select/": {
+    "path": "/collections/family/special-select/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Special Select"
+      }
+    ]
+  },
+  "/collections/family/super-select/": {
+    "path": "/collections/family/super-select/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Super Select"
+      }
+    ]
+  },
+  "/collections/family/champions-choice/": {
+    "path": "/collections/family/champions-choice/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Champions Choice"
+      }
+    ]
+  },
+  "/collections/family/golo/": {
+    "path": "/collections/family/golo/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "GoLo"
+      }
+    ]
+  },
+  "/collections/family/california/": {
+    "path": "/collections/family/california/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "California"
+      }
+    ]
+  },
+  "/collections/family/circa-62/": {
+    "path": "/collections/family/circa-62/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Circa 62"
+      }
+    ]
+  },
+  "/collections/family/monoblok/": {
+    "path": "/collections/family/monoblok/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Family",
+        "href": "/collections/family/"
+      },
+      {
+        "label": "Monoblok"
+      }
+    ]
+  },
+  "/collections/type/blade/": {
+    "path": "/collections/type/blade/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Type",
+        "href": "/collections/type/"
+      },
+      {
+        "label": "Blade"
+      }
+    ]
+  },
+  "/collections/type/mid-mallet/": {
+    "path": "/collections/type/mid-mallet/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Type",
+        "href": "/collections/type/"
+      },
+      {
+        "label": "Mid-Mallet"
+      }
+    ]
+  },
+  "/collections/type/mallet/": {
+    "path": "/collections/type/mallet/",
+    "crumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections/"
+      },
+      {
+        "label": "By Type",
+        "href": "/collections/type/"
+      },
+      {
+        "label": "Mallet"
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+---
+export interface ComparableModel {
+  title: string;
+  slug: string;
+  year: number;
+  priceRange: string;
+  type: 'blade' | 'mid-mallet' | 'mallet';
+  family: string;
+  reason?: string;
+}
+
+export interface Props {
+  models: ComparableModel[];
+}
+
+const { models } = Astro.props;
+
+const typeColors: Record<string, { bg: string; color: string }> = {
+  blade: { bg: 'rgba(26, 26, 46, 0.08)', color: '#1A1A2E' },
+  'mid-mallet': { bg: 'rgba(45, 80, 22, 0.08)', color: '#2D5016' },
+  mallet: { bg: 'rgba(107, 114, 128, 0.1)', color: '#4B5563' },
+};
+---
+
+<div class="comparable-wrapper">
+  <h3 class="section-title">Comparable Models</h3>
+
+  {models.length === 0 ? (
+    <p class="no-models">No comparable models identified for this putter.</p>
+  ) : (
+    <div class="models-grid">
+      {models.map(model => {
+        const typeStyle = typeColors[model.type] || typeColors.blade;
+        const typeLabel = model.type.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join('-');
+        return (
+          <a href={`/putters/${model.slug}/`} class="model-card" aria-label={`View ${model.title}`}>
+            <div class="model-card-inner">
+              <div class="model-top">
+                <span class="model-year">{model.year}</span>
+                <span
+                  class="model-type"
+                  style={`background: ${typeStyle.bg}; color: ${typeStyle.color};`}
+                >
+                  {typeLabel}
+                </span>
+              </div>
+
+              <h3 class="model-name">{model.title}</h3>
+
+              <div class="model-family">{model.family}</div>
+
+              {model.reason && (
+                <p class="model-reason">{model.reason}</p>
+              )}
+
+              <div class="model-footer">
+                <div class="model-price">
+                  <span class="price-label">Est. Value</span>
+                  <span class="price-value">{model.priceRange}</span>
+                </div>
+                <div class="model-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  )}
+</div>
+
+<style>
+  .comparable-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0 0 1.25rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #E5E7EB;
+    letter-spacing: -0.01em;
+  }
+
+  .no-models {
+    font-size: 0.9375rem;
+    color: #6B7280;
+    font-style: italic;
+  }
+
+  .models-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  @media (min-width: 480px) {
+    .models-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+  }
+
+  .model-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    min-height: 44px;
+  }
+
+  .model-card:hover {
+    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.1);
+    border-color: #D1D5DB;
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .model-card-inner {
+    padding: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+  }
+
+  .model-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .model-year {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #6B7280;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .model-type {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+  }
+
+  .model-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .model-family {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  .model-reason {
+    font-size: 0.8125rem;
+    color: #6B7280;
+    line-height: 1.5;
+    margin: 0;
+    font-style: italic;
+  }
+
+  .model-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .model-price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .price-label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #6B7280;
+  }
+
+  .price-value {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #2D5016;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .model-arrow {
+    color: #D1D5DB;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .model-card:hover .model-arrow {
+    color: #1A1A2E;
+    transform: translateX(2px);
+  }
+</style>
