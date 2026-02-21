@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://puttertrader.com',
+  site: 'https://elimanningfan.github.io',
+  base: '/putter-trader-website',
   integrations: [
     sitemap(),
   ],
